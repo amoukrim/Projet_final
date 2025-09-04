@@ -1,0 +1,56 @@
+{
+  "custom_rules": {
+    "security_patterns": {
+      "custom_input_validation": {
+        "title": "Validation Personnalisée des Entrées",
+        "severity": "critical",
+        "description": "Vérification que toutes les entrées utilisateur sont validées avant traitement.\n\nBonnes pratiques:\n1. Utiliser String.isBlank() pour vérifier les chaînes vides\n2. Valider la longueur maximale des inputs\n3. Utiliser des regex pour valider les formats\n4. Implémenter une sanitisation des caractères spéciaux\n\nExemple sécurisé:\npublic class InputValidator {\n    public static Boolean isValidEmail(String email) {\n        if (String.isBlank(email)) return false;\n        Pattern emailPattern = Pattern.compile('[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\\\.[a-zA-Z]{2,}');\n        return emailPattern.matcher(email).matches();\n    }\n}",
+        "pattern": "\\b(String|Integer|Decimal)\\s+\\w+\\s*=\\s*[^;]+;(?!.*(?:String\\.escapeSingleQuotes|Pattern\\.compile|isBlank))",
+        "correction": "Ajouter une validation appropriée avant d'utiliser les entrées utilisateur:\n- Utiliser String.isBlank() pour les vérifications\n- Implémenter des regex pour valider le format\n- Échapper les caractères spéciaux avec String.escapeSingleQuotes()",
+        "active": true,
+        "created_date": "2024-08-31",
+        "author": "Utilisateur"
+      },
+      "sensitive_data_logging": {
+        "title": "Prévention du Logging de Données Sensibles",
+        "severity": "critical",
+        "description": "Vérification qu'aucune donnée sensible n'est loggée dans les System.debug.\n\nDonnées sensibles à éviter:\n1. Mots de passe et tokens\n2. Numéros de carte de crédit\n3. Données personnelles (SSN, etc.)\n4. Clés API et secrets\n\nExemple sécurisé:\npublic void processPayment(String cardNumber) {\n    // MAUVAIS: System.debug('Processing card: ' + cardNumber);\n    // BON: System.debug('Processing payment for card ending in: ' + cardNumber.right(4));\n}",
+        "pattern": "System\\.debug\\s*\\([^)]*(?:password|token|ssn|card|secret|key)[^)]*\\)",
+        "correction": "Masquer ou supprimer les données sensibles des logs:\n- Utiliser cardNumber.right(4) pour les numéros de carte\n- Remplacer les mots de passe par des astérisques\n- Logger uniquement les identifiants nécessaires au débogage",
+        "active": true,
+        "created_date": "2024-08-31",
+        "author": "Utilisateur"
+      }
+    },
+    "performance_optimization": {
+      "efficient_collections": {
+        "title": "Utilisation Efficace des Collections",
+        "severity": "medium",
+        "description": "Optimisation de l'utilisation des List, Set et Map pour de meilleures performances.\n\nBonnes pratiques:\n1. Utiliser Set<Id> au lieu de List<Id> pour les recherches\n2. Initialiser les collections avec une taille appropriée\n3. Utiliser Map<Id, SObject> pour les lookups rapides\n4. Éviter les opérations contains() sur de grandes listes\n\nExemple optimisé:\n// MAUVAIS: O(n) lookup\nList<Id> accountIds = new List<Id>();\nif (accountIds.contains(someId)) { }\n\n// BON: O(1) lookup\nSet<Id> accountIds = new Set<Id>();\nif (accountIds.contains(someId)) { }",
+        "pattern": "List<Id>\\s+\\w+.*contains\\s*\\(",
+        "correction": "Remplacer List<Id> par Set<Id> pour les opérations de recherche:\nSet<Id> ids = new Set<Id>();\nif (ids.contains(targetId)) { }",
+        "active": true,
+        "created_date": "2024-08-31",
+        "author": "Utilisateur"
+      }
+    },
+    "testing_best_practices": {
+      "test_data_isolation": {
+        "title": "Isolation des Données de Test",
+        "severity": "medium",
+        "description": "Vérification que les tests n'utilisent pas de données existantes en org.\n\nBonnes pratiques:\n1. Utiliser @testSetup pour créer des données dédiées\n2. Éviter les requêtes sans WHERE dans les tests\n3. Utiliser Test.loadData() pour les données CSV\n4. Nettoyer les données après chaque test si nécessaire\n\nExemple correct:\n@isTest\nprivate class AccountServiceTest {\n    @testSetup\n    static void setupTestData() {\n        List<Account> testAccounts = new List<Account>();\n        for (Integer i = 0; i < 5; i++) {\n            testAccounts.add(new Account(Name = 'Test Account ' + i));\n        }\n        insert testAccounts;\n    }\n}",
+        "pattern": "\\[SELECT\\s+.*FROM\\s+\\w+(?!\\s+WHERE)",
+        "correction": "Ajouter une clause WHERE pour limiter les résultats dans les tests:\n[SELECT Id, Name FROM Account WHERE Name LIKE 'Test%' LIMIT 10]",
+        "active": true,
+        "created_date": "2024-08-31",
+        "author": "Utilisateur"
+      }
+    }
+  },
+  "metadata": {
+    "version": "1.0",
+    "last_updated": "2024-08-31T00:07:00Z",
+    "total_rules": 4,
+    "categories": ["security_patterns", "performance_optimization", "testing_best_practices"]
+  }
+}

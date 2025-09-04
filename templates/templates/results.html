@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexGuru - Résultats de l'Audit</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <img src="/favicon.png" alt="ApexGuru" style="width: 40px; height: 40px; flex-shrink: 0;">
+                        <h1 style="margin: 0; font-size: 1.8rem; color: #2c3e50;">ApexGuru</h1>
+                    </div>
+                    <p>Résultats de l'audit - Projet {{ task_id }}</p>
+                </div>
+                <div class="header-nav">
+                    <a href="/monitoring" class="btn btn-outline mr-2">
+                        📊 Monitoring
+                    </a>
+                    <a href="/history" class="btn btn-outline mr-2">
+                        📋 Historique
+                    </a>
+                    <a href="/" class="btn btn-outline">
+                        🏠 Accueil
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Barre de progression détaillée -->
+            {% if task.status == 'processing' %}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="card-title">🔄 Audit en Cours</h2>
+                </div>
+                <div class="card-body">
+                    <div class="progress-section">
+                        <div class="progress-info">
+                            <div class="progress-text">
+                                <strong>{{ task.current_step or 'Traitement...' }}</strong>
+                            </div>
+                            <div class="progress-percentage">{{ task.progress or 0 }}%</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: {{ task.progress or 0 }}%"></div>
+                        </div>
+                        <div class="progress-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Session:</span>
+                                <span class="detail-value">{{ task.session_id[:16] }}...</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Démarré:</span>
+                                <span class="detail-value">{{ task.start_time.strftime('%H:%M:%S') if task.start_time else 'N/A' }}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Temps écoulé:</span>
+                                <span class="detail-value" id="elapsed-time">Calcul...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% elif task.status == 'error' %}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="card-title">❌ Erreur lors de l'Audit</h2>
+                </div>
+                <div class="card-body">
+                    <div class="alert error">
+                        <strong>Erreur:</strong> {{ task.error or 'Erreur inconnue' }}
+                    </div>
+                    <div class="action-buttons">
+                        <a href="/" class="btn btn-primary">Relancer un Audit</a>
+                        <button onclick="exportErrorReport()" class="btn btn-outline">Exporter le Rapport d'Erreur</button>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Résumé exécutif -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">📊 Résumé Exécutif</h2>
+                </div>
+                <div class="card-body">
+                    <div class="results-grid">
+                        <div class="metric-card {% if results.summary.files_analyzed > 0 %}success{% else %}warning{% endif %}">
+                            <div class="metric-value">{{ results.summary.files_analyzed }}</div>
+                            <div class="metric-label">Fichiers Analysés</div>
+                        </div>
+                        
+                        <div class="metric-card {% if results.summary.total_issues_found == 0 %}success{% elif results.summary.total_issues_found < 5 %}warning{% else %}error{% endif %}">
+                            <div class="metric-value">{{ results.summary.total_issues_found }}</div>
+                            <div class="metric-label">Problèmes Détectés</div>
+                        </div>
+                        
+                        <div class="metric-card {% if results.summary.overall_score >= 80 %}success{% elif results.summary.overall_score >= 60 %}warning{% else %}error{% endif %}">
+                            <div class="metric-value">{{ results.summary.overall_score }}/100</div>
+                            <div class="metric-label">Score Global</div>
+                        </div>
+                        
+                        <div class="metric-card {% if results.summary.corrections_applied > 0 %}success{% else %}info{% endif %}">
+                            <div class="metric-value">{{ results.summary.corrections_applied }}</div>
+                            <div class="metric-label">Corrections Appliquées</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Détails par catégorie -->
+            <div class="results-grid">
+                <!-- Problèmes de sécurité -->
+                {% if results.audit_results.security_issues %}
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🛡️ Problèmes de Sécurité</h3>
+                        <span class="badge error">{{ results.audit_results.security_issues|length }}</span>
+                    </div>
+                    <div class="card-body">
+                        {% for issue in results.audit_results.security_issues[:5] %}
+                        <div class="issue-item {{ issue.severity }}">
+                            <div class="issue-header">
+                                <span class="issue-severity">{{ issue.severity.upper() }}</span>
+                                <span class="issue-file">{{ issue.file }}</span>
+                                <span class="issue-line">Ligne {{ issue.line }}</span>
+                            </div>
+                            <div class="issue-description">{{ issue.description }}</div>
+                            <div class="issue-suggestion">💡 {{ issue.suggestion }}</div>
+                        </div>
+                        {% endfor %}
+                        {% if results.audit_results.security_issues|length > 5 %}
+                        <div class="issue-more">... et {{ results.audit_results.security_issues|length - 5 }} autre(s)</div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Problèmes de qualité -->
+                {% if results.audit_results.quality_issues %}
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">⚡ Problèmes de Qualité</h3>
+                        <span class="badge warning">{{ results.audit_results.quality_issues|length }}</span>
+                    </div>
+                    <div class="card-body">
+                        {% for issue in results.audit_results.quality_issues[:5] %}
+                        <div class="issue-item {{ issue.severity }}">
+                            <div class="issue-header">
+                                <span class="issue-severity">{{ issue.severity.upper() }}</span>
+                                <span class="issue-file">{{ issue.file }}</span>
+                                <span class="issue-line">Ligne {{ issue.line }}</span>
+                            </div>
+                            <div class="issue-description">{{ issue.description }}</div>
+                            <div class="issue-suggestion">💡 {{ issue.suggestion }}</div>
+                        </div>
+                        {% endfor %}
+                        {% if results.audit_results.quality_issues|length > 5 %}
+                        <div class="issue-more">... et {{ results.audit_results.quality_issues|length - 5 }} autre(s)</div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Code mort -->
+                {% if results.audit_results.dead_code %}
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">💀 Code Mort</h3>
+                        <span class="badge info">{{ results.audit_results.dead_code|length }}</span>
+                    </div>
+                    <div class="card-body">
+                        {% for item in results.audit_results.dead_code[:3] %}
+                        <div class="issue-item low">
+                            <div class="issue-header">
+                                <span class="issue-file">{{ item.file }}</span>
+                                <span class="issue-line">Ligne {{ item.line }}</span>
+                            </div>
+                            <div class="issue-description">{{ item.description }}</div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Corrections appliquées -->
+                {% if results.correction_results %}
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🔧 Corrections Appliquées</h3>
+                        <span class="badge success">{{ results.summary.corrections_applied }}</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="text-center">
+                            <p>{{ results.summary.corrections_applied }} correction(s) ont été appliquées automatiquement.</p>
+                            {% if results.correction_results.get('batch_corrections') %}
+                            <p><strong>Corrections par lots :</strong> Activées</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Recommandations -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">💡 Recommandations</h2>
+                </div>
+                <div class="card-body">
+                    <div class="recommendations">
+                        {% for recommendation in results.recommendations %}
+                        <div class="recommendation-item">
+                            <span class="recommendation-icon">💡</span>
+                            <span class="recommendation-text">{{ recommendation }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Informations d'exécution -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">⏱️ Informations d'Exécution</h2>
+                </div>
+                <div class="card-body">
+                    <div class="execution-info">
+                        <div class="info-item">
+                            <strong>Durée totale :</strong> {{ "%.2f"|format(results.execution_summary.total_duration_seconds) }} secondes
+                        </div>
+                        <div class="info-item">
+                            <strong>Phases complétées :</strong> {{ results.execution_summary.phases_completed|join(', ') }}
+                        </div>
+                        <div class="info-item">
+                            <strong>Statut :</strong> 
+                            <span class="status-badge {% if results.execution_summary.status == 'completed' %}success{% else %}warning{% endif %}">
+                                {{ results.execution_summary.status }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="text-center mt-4">
+                <a href="{{ url_for('download_report', task_id=task_id) }}" class="btn btn-primary btn-download-report">
+                    📄 Télécharger le Rapport
+                </a>
+                <a href="{{ url_for('download_corrected_code', task_id=task_id) }}" class="btn btn-secondary btn-download-code">
+                    💾 Télécharger le Code Corrigé
+                </a>
+                <a href="{{ url_for('index') }}" class="btn btn-outline">
+                    🔄 Nouvel Audit
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <style>
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .metric-card {
+            text-align: center;
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .metric-card.success { background: #e8f5e8; border-color: #4CAF50; }
+        .metric-card.warning { background: #fff3e0; border-color: #ff9800; }
+        .metric-card.error { background: #ffebee; border-color: #f44336; }
+        .metric-card.info { background: #e3f2fd; border-color: #2196F3; }
+        
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .metric-label {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .badge.success { background: #4CAF50; }
+        .badge.warning { background: #ff9800; }
+        .badge.error { background: #f44336; }
+        .badge.info { background: #2196F3; }
+        
+        .issue-item {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+        
+        .issue-item.critical { border-color: #f44336; background: #ffebee; }
+        .issue-item.high { border-color: #ff5722; background: #fff3e0; }
+        .issue-item.medium { border-color: #ff9800; background: #fff8e1; }
+        .issue-item.low { border-color: #4CAF50; background: #f1f8e9; }
+        
+        .issue-header {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+        }
+        
+        .issue-severity {
+            background: rgba(0,0,0,0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .issue-file {
+            font-family: monospace;
+            background: rgba(0,0,0,0.05);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        .issue-line {
+            color: #666;
+        }
+        
+        .issue-description {
+            font-weight: 500;
+            margin: 8px 0;
+        }
+        
+        .issue-suggestion {
+            font-size: 0.9rem;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .issue-more {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 15px;
+        }
+        
+        .recommendations {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .recommendation-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+        }
+        
+        .recommendation-icon {
+            font-size: 1.2rem;
+            margin-top: 2px;
+        }
+        
+        .recommendation-text {
+            flex: 1;
+            line-height: 1.5;
+        }
+        
+        .execution-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .info-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .status-badge.success { background: #4CAF50; }
+        .status-badge.warning { background: #ff9800; }
+        
+        .mt-4 { margin-top: 2rem; }
+        
+        .btn {
+            margin: 0 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .issue-header {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .btn {
+                display: block;
+                margin: 10px auto;
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</body>
+</html>

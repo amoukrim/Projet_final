@@ -1,0 +1,52 @@
+{
+  "audit_id": "audit_test_example",
+  "audit_date": "2025-09-01T12:00:00Z",
+  "zip_filename": "example_salesforce_project.zip",
+  "files_analyzed": 5,
+  "success": true,
+  "duration": 8.2,
+  "audit_results": {
+    "audit_results": {
+      "security_issues": [
+        {
+          "type": "SOQL_INJECTION",
+          "severity": "high",
+          "file": "AccountController.cls",
+          "line": 15,
+          "description": "Potential SOQL injection vulnerability",
+          "recommendation": "Use bind variables or Database.query() with proper sanitization"
+        }
+      ],
+      "quality_issues": [
+        {
+          "type": "MISSING_DOCUMENTATION",
+          "severity": "medium", 
+          "file": "ContactService.cls",
+          "line": 1,
+          "description": "Class lacks proper documentation",
+          "recommendation": "Add class-level comments explaining purpose and usage"
+        }
+      ],
+      "performance_issues": [
+        {
+          "type": "BULK_PROCESSING",
+          "severity": "medium",
+          "file": "OpportunityTrigger.trigger",
+          "line": 8,
+          "description": "Non-bulk processing pattern detected",
+          "recommendation": "Implement bulk processing for governor limit compliance"
+        }
+      ],
+      "best_practices": [
+        {
+          "type": "NAMING_CONVENTION",
+          "severity": "low",
+          "file": "LeadHelper.cls",
+          "line": 5,
+          "description": "Variable name doesn't follow camelCase convention",
+          "recommendation": "Use camelCase naming: 'user_name' should be 'userName'"
+        }
+      ]
+    }
+  }
+}

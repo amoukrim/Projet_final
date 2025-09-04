@@ -1,0 +1,30 @@
+✅ Audit audit_1756817725 terminé avec succès
+ERROR:WebhookService:Erreur URL webhook http://localhost:3000/webhooks/apexguru: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+ERROR:WebhookService:Erreur HTTP webhook https://webhook.site/unique-id: 404 - Not Found
+WARNING:WebhookService:Échec 2 webhooks, retry dans 5s
+127.0.0.1 - - [02/Sep/2025 14:55:34] "GET /api/audit/download-corrected/audit_1756817725 HTTP/1.1" 200 -
+ERROR:WebhookService:Erreur URL webhook http://localhost:3000/webhooks/apexguru: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+ERROR:WebhookService:Erreur HTTP webhook https://webhook.site/unique-id: 404 - Not Found
+WARNING:WebhookService:Échec 2 webhooks, retry dans 5s
+ERROR:WebhookService:Erreur URL webhook http://localhost:3000/webhooks/apexguru: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+ERROR:WebhookService:Erreur HTTP webhook https://webhook.site/unique-id: 404 - Not Found
+WARNING:WebhookService:Échec 2 webhooks, retry dans 5s
+127.0.0.1 - - [02/Sep/2025 14:55:44] "GET /history HTTP/1.1" 200 -
+ERROR:WebhookService:Erreur URL webhook http://localhost:3000/webhooks/apexguru: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+ERROR:WebhookService:Erreur HTTP webhook https://webhook.site/unique-id: 404 - Not Found
+WARNING:WebhookService:Échec 2 webhooks, retry dans 5s
+ERROR:WebhookService:Erreur URL webhook http://localhost:3000/webhooks/apexguru: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+ERROR:WebhookService:Erreur HTTP webhook https://webhook.site/unique-id: 404 - Not Found
+WARNING:WebhookService:Échec 2 webhooks, retry dans 5s
+ERROR:WebhookService:Erreur URL webhook http://localhost:3000/webhooks/apexguru: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+ERROR:WebhookService:Erreur HTTP webhook https://webhook.site/unique-id: 404 - Not Found
+WARNING:WebhookService:Échec 2 webhooks, retry dans 5s
+127.0.0.1 - - [02/Sep/2025 14:55:56] "GET /history HTTP/1.1" 200 -
+127.0.0.1 - - [02/Sep/2025 14:55:56] code 404, message Page non trouvée
+127.0.0.1 - - [02/Sep/2025 14:55:56] "GET /favicon.ico HTTP/1.1" 404 -
+ERROR:WebhookService:Erreur URL webhook http://localhost:3000/webhooks/apexguru: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+ERROR:WebhookService:Erreur HTTP webhook https://webhook.site/unique-id: 404 - Not Found
+ERROR:WebhookService:Échec définitif pour 2 webhooks après 3 tentatives
+ERROR:WebhookService:Erreur URL webhook http://localhost:3000/webhooks/apexguru: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+ERROR:WebhookService:Erreur HTTP webhook https://webhook.site/unique-id: 404 - Not Found
+ERROR:WebhookService:Échec définitif pour 2 webhooks après 3 tentatives

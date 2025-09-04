@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring Système - ApexGuru</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1>ApexGuru</h1>
+                    <p>Monitoring Système en Temps Réel</p>
+                </div>
+                <a href="/" class="btn btn-outline">
+                    🏠 Accueil
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Alertes actives -->
+            <div id="alerts-container" class="mb-4">
+                <!-- Les alertes seront injectées ici -->
+            </div>
+
+            <!-- Métriques principales -->
+            <div class="results-grid mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🖥️ CPU</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="metric-display">
+                            <div class="metric-value" id="cpu-value">--</div>
+                            <div class="metric-unit">%</div>
+                        </div>
+                        <div class="metric-bar">
+                            <div class="metric-fill" id="cpu-bar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">💾 Mémoire</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="metric-display">
+                            <div class="metric-value" id="memory-value">--</div>
+                            <div class="metric-unit">%</div>
+                        </div>
+                        <div class="metric-bar">
+                            <div class="metric-fill" id="memory-bar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">💽 Disque</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="metric-display">
+                            <div class="metric-value" id="disk-value">--</div>
+                            <div class="metric-unit">%</div>
+                        </div>
+                        <div class="metric-bar">
+                            <div class="metric-fill" id="disk-bar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🤖 Agents</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="metric-display">
+                            <div class="metric-value" id="agents-value">--</div>
+                            <div class="metric-unit">actifs</div>
+                        </div>
+                        <div class="metric-info" id="agents-info">
+                            Processus Python: <span id="python-processes">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Graphiques temps réel -->
+            <div class="results-grid mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📊 Évolution CPU/Mémoire</h3>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="metricsChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📈 Statistiques</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-label">Uptime</div>
+                                <div class="stat-value" id="uptime-value">--</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">CPU Moyen</div>
+                                <div class="stat-value" id="cpu-avg">--</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">RAM Moyenne</div>
+                                <div class="stat-value" id="memory-avg">--</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Statut</div>
+                                <div class="stat-value" id="system-status">--</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- APIs Système -->
+            <div class="results-grid mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🧠 Statut RAG</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="api-controls">
+                            <button onclick="checkRagStatus()" class="btn btn-primary">
+                                🔍 Vérifier Statut RAG
+                            </button>
+                            <button onclick="getRagMetrics()" class="btn btn-outline">
+                                📊 Métriques RAG
+                            </button>
+                        </div>
+                        <div id="rag-status-result" class="api-result"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🔎 Recherche Base de Connaissances</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="search-controls">
+                            <input type="text" id="knowledge-search" class="form-control" placeholder="Rechercher... (ex: injection soql)">
+                            <button onclick="searchKnowledge()" class="btn btn-primary">
+                                🔍 Rechercher
+                            </button>
+                        </div>
+                        <div id="knowledge-search-result" class="api-result"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- APIs Système -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="card-title">🔧 APIs Système</h3>
+                </div>
+                <div class="card-body">
+                    <div class="api-grid">
+                        <button onclick="getSystemStatus()" class="btn btn-outline">
+                            📊 System Status
+                        </button>
+                        <button onclick="getAuditHistory()" class="btn btn-outline">
+                            📋 Audit History
+                        </button>
+                        <button onclick="openRagTest()" class="btn btn-outline">
+                            🧠 Test RAG
+                        </button>
+                        <button onclick="openWebhooks()" class="btn btn-outline">
+                            🔗 Webhooks
+                        </button>
+                    </div>
+                    <div id="api-result" class="api-result"></div>
+                </div>
+            </div>
+
+            <!-- Processus détaillés -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">🔍 Processus Python Détaillés</h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table" id="processes-table">
+                            <thead>
+                                <tr>
+                                    <th>PID</th>
+                                    <th>Nom</th>
+                                    <th>RAM (MB)</th>
+                                    <th>CPU %</th>
+                                </tr>
+                            </thead>
+                            <tbody id="processes-tbody">
+                                <!-- Les processus seront injectés ici -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/script.js"></script>
+    <script>
+        // Configuration du monitoring
+        const MonitoringDashboard = {
+            chart: null,
+            metricsData: {
+                labels: [],
+                cpu: [],
+                memory: []
+            },
+            
+            init() {
+                this.setupChart();
+                this.startMonitoring();
+            },
+            
+            setupChart() {
+                const ctx = document.getElementById('metricsChart').getContext('2d');
+                this.chart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: this.metricsData.labels,
+                        datasets: [
+                            {
+                                label: 'CPU %',
+                                data: this.metricsData.cpu,
+                                borderColor: 'rgb(75, 192, 192)',
+                                backgroundColor: 'rgba(75, 192, 192, 0.1)',
+                                tension: 0.1
+                            },
+                            {
+                                label: 'Mémoire %',
+                                data: this.metricsData.memory,
+                                borderColor: 'rgb(255, 99, 132)',
+                                backgroundColor: 'rgba(255, 99, 132, 0.1)',
+                                tension: 0.1
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100
+                            }
+                        },
+                        animation: false
+                    }
+                });
+            },
+            
+            startMonitoring() {
+                this.updateMetrics();
+                setInterval(() => this.updateMetrics(), 2000);
+            },
+            
+            async updateMetrics() {
+                try {
+                    const response = await fetch('/api/monitoring/current');
+                    const data = await response.json();
+                    
+                    if (data) {
+                        this.updateDisplays(data);
+                        this.updateChart(data);
+                        this.updateProcesses(data);
+                        this.updateAlerts(data.alerts || []);
+                    }
+                } catch (error) {
+                    console.error('Erreur récupération métriques:', error);
+                }
+            },
+            
+            updateDisplays(data) {
+                // Métriques principales
+                this.updateMetric('cpu', data.cpu?.percent || 0);
+                this.updateMetric('memory', data.memory?.percent || 0);
+                this.updateMetric('disk', data.disk?.percent || 0);
+                
+                // Agents
+                document.getElementById('agents-value').textContent = 
+                    data.processes?.python_count || 0;
+                document.getElementById('python-processes').textContent = 
+                    data.processes?.total_processes || 0;
+                
+                // Statistiques
+                document.getElementById('uptime-value').textContent = 
+                    data.summary?.uptime || '--';
+                document.getElementById('cpu-avg').textContent = 
+                    (data.summary?.averages?.cpu || 0).toFixed(1) + '%';
+                document.getElementById('memory-avg').textContent = 
+                    (data.summary?.averages?.memory || 0).toFixed(1) + '%';
+                
+                const status = data.summary?.status || 'unknown';
+                const statusElement = document.getElementById('system-status');
+                statusElement.textContent = status;
+                statusElement.className = `stat-value status-${status}`;
+            },
+            
+            updateMetric(type, value) {
+                const valueElement = document.getElementById(`${type}-value`);
+                const barElement = document.getElementById(`${type}-bar`);
+                
+                if (valueElement) valueElement.textContent = Math.round(value);
+                if (barElement) {
+                    barElement.style.width = `${value}%`;
+                    barElement.className = `metric-fill ${this.getStatusClass(value)}`;
+                }
+            },
+            
+            getStatusClass(value) {
+                if (value >= 90) return 'critical';
+                if (value >= 80) return 'warning';
+                return 'normal';
+            },
+            
+            updateChart(data) {
+                const now = new Date().toLocaleTimeString();
+                
+                // Ajouter nouveau point
+                this.metricsData.labels.push(now);
+                this.metricsData.cpu.push(data.cpu?.percent || 0);
+                this.metricsData.memory.push(data.memory?.percent || 0);
+                
+                // Garder seulement les 20 derniers points
+                if (this.metricsData.labels.length > 20) {
+                    this.metricsData.labels.shift();
+                    this.metricsData.cpu.shift();
+                    this.metricsData.memory.shift();
+                }
+                
+                this.chart.update('none');
+            },
+            
+            updateProcesses(data) {
+                const tbody = document.getElementById('processes-tbody');
+                const processes = data.processes?.python_processes || [];
+                
+                tbody.innerHTML = processes.map(proc => `
+                    <tr>
+                        <td>${proc.pid}</td>
+                        <td>${proc.name}</td>
+                        <td>${proc.memory_mb.toFixed(1)}</td>
+                        <td>${proc.cpu_percent || 0}%</td>
+                    </tr>
+                `).join('');
+            },
+            
+            updateAlerts(alerts) {
+                const container = document.getElementById('alerts-container');
+                
+                if (alerts.length === 0) {
+                    container.innerHTML = '';
+                    return;
+                }
+                
+                container.innerHTML = alerts.map(alert => `
+                    <div class="alert ${alert.severity} fade-in">
+                        <strong>${alert.type.toUpperCase()}:</strong> ${alert.message}
+                        <span class="alert-time">${new Date(alert.timestamp).toLocaleTimeString()}</span>
+                    </div>
+                `).join('');
+            }
+        };
+
+        // Fonctions API
+        async function checkRagStatus() {
+            try {
+                const response = await fetch('/api/rag/status');
+                const data = await response.json();
+                displayResult('rag-status-result', data);
+            } catch (error) {
+                displayError('rag-status-result', error.message);
+            }
+        }
+
+        async function getRagMetrics() {
+            try {
+                const response = await fetch('/api/rag/metrics');
+                const data = await response.json();
+                displayResult('rag-status-result', data);
+            } catch (error) {
+                displayError('rag-status-result', error.message);
+            }
+        }
+
+        async function searchKnowledge() {
+            const query = document.getElementById('knowledge-search').value;
+            if (!query) return;
+            
+            try {
+                const response = await fetch(`/api/rag/search?q=${encodeURIComponent(query)}`);
+                const data = await response.json();
+                displayResult('knowledge-search-result', data);
+            } catch (error) {
+                displayError('knowledge-search-result', error.message);
+            }
+        }
+
+        async function getSystemStatus() {
+            try {
+                const response = await fetch('/api/system_status');
+                const data = await response.json();
+                displayResult('api-result', data);
+            } catch (error) {
+                displayError('api-result', error.message);
+            }
+        }
+
+        async function getAuditHistory() {
+            try {
+                const response = await fetch('/api/audit_history');
+                const data = await response.json();
+                displayResult('api-result', data);
+            } catch (error) {
+                displayError('api-result', error.message);
+            }
+        }
+
+        function openRagTest() {
+            window.open('/rag_test', '_blank');
+        }
+
+        function openWebhooks() {
+            window.open('/webhooks', '_blank');
+        }
+
+        function displayResult(elementId, data) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<pre class="api-response">${JSON.stringify(data, null, 2)}</pre>`;
+            element.style.display = 'block';
+        }
+
+        function displayError(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="alert error">❌ Erreur: ${message}</div>`;
+            element.style.display = 'block';
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            MonitoringDashboard.init();
+        });
+    </script>
+
+    <style>
+        .metric-display {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .metric-unit {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+        
+        .metric-bar {
+            width: 100%;
+            height: 0.5rem;
+            background: var(--bg-secondary);
+            border-radius: 0.25rem;
+            overflow: hidden;
+        }
+        
+        .metric-fill {
+            height: 100%;
+            transition: width 0.5s ease;
+            border-radius: 0.25rem;
+        }
+        
+        .metric-fill.normal {
+            background: linear-gradient(90deg, #48bb78, #38a169);
+        }
+        
+        .metric-fill.warning {
+            background: linear-gradient(90deg, #ed8936, #dd6b20);
+        }
+        
+        .metric-fill.critical {
+            background: linear-gradient(90deg, #f56565, #e53e3e);
+        }
+        
+        .metric-info {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+        
+        .status-healthy {
+            color: var(--success-color);
+        }
+        
+        .status-warning {
+            color: var(--warning-color);
+        }
+        
+        .status-critical {
+            color: var(--error-color);
+        }
+        
+        .table-responsive {
+            overflow-x: auto;
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        .table th,
+        .table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .table th {
+            background: var(--bg-secondary);
+            font-weight: 600;
+        }
+        
+        .alert-time {
+            float: right;
+            font-size: 0.875rem;
+            opacity: 0.7;
+        }
+
+        .api-controls, .search-controls {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        .search-controls input {
+            flex: 1;
+        }
+
+        .api-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .api-result {
+            display: none;
+            margin-top: 1rem;
+        }
+
+        .api-response {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color);
+            font-size: 0.875rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</body>
+</html>

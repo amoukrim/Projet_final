@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webhooks - ApexGuru</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .webhook-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .webhook-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            padding: 20px;
+        }
+        
+        .webhook-url-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .webhook-url-item.active {
+            border-color: #4CAF50;
+            background-color: #f9f9f9;
+        }
+        
+        .webhook-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .webhook-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .webhook-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #45a049;
+        }
+        
+        .btn-test {
+            background: #2196F3;
+            color: white;
+        }
+        
+        .btn-test:hover {
+            background: #1976D2;
+        }
+        
+        .btn-danger {
+            background: #f44336;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #d32f2f;
+        }
+        
+        .demo-section {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #ff9a56 0%, #ff6b95 100%);
+            color: white;
+            border-radius: 12px;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-active {
+            background-color: #4CAF50;
+        }
+        
+        .status-inactive {
+            background-color: #f44336;
+        }
+        
+        .log-container {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+        
+        .log-entry {
+            margin-bottom: 5px;
+            padding: 5px;
+            border-left: 3px solid #ddd;
+            padding-left: 10px;
+        }
+        
+        .log-success {
+            border-left-color: #4CAF50;
+            background-color: #f1f8f1;
+        }
+        
+        .log-error {
+            border-left-color: #f44336;
+            background-color: #fdf1f1;
+        }
+        
+        .log-info {
+            border-left-color: #2196F3;
+            background-color: #f1f7fd;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <img src="/favicon.png" alt="ApexGuru" style="width: 32px; height: 32px; flex-shrink: 0;">
+                    <h1 style="margin: 0; color: #2c3e50;">🔗 ApexGuru - Webhooks</h1>
+                </div>
+                <p>Configuration et surveillance des notifications automatiques</p>
+            </div>
+            <nav>
+                <a href="/">🏠 Accueil</a>
+                <a href="/monitoring">📊 Monitoring</a>
+                <a href="/history">📋 Historique</a>
+                <a href="/webhooks" class="active">🔗 Webhooks</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="webhook-container">
+        <!-- Statistiques -->
+        <div class="webhook-section">
+            <h2>📊 Statistiques des Webhooks</h2>
+            <div class="webhook-stats" id="webhookStats">
+                <div class="stat-card">
+                    <div class="stat-number" id="eventsCount">0</div>
+                    <div class="stat-label">Événements Envoyés</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="failuresCount">0</div>
+                    <div class="stat-label">Échecs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="urlsCount">0</div>
+                    <div class="stat-label">URLs Configurées</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="queueSize">0</div>
+                    <div class="stat-label">En Attente</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Configuration des URLs -->
+        <div class="webhook-section">
+            <h2>🔧 Configuration des URLs</h2>
+            <div class="webhook-form">
+                <input type="url" 
+                       class="webhook-input" 
+                       id="newWebhookUrl" 
+                       placeholder="https://your-webhook-endpoint.com/apex-guru"
+                       required>
+                <button class="btn btn-primary" onclick="addWebhookUrl()">
+                    ➕ Ajouter URL
+                </button>
+            </div>
+            
+            <div id="webhookUrls">
+                <!-- URLs seront chargées dynamiquement -->
+            </div>
+        </div>
+
+        <!-- Démonstration -->
+        <div class="webhook-section demo-section">
+            <h2>🚀 Test en Direct</h2>
+            <p>Envoyez un webhook de démonstration pour tester vos configurations</p>
+            <button class="btn btn-primary" onclick="sendDemoWebhook()" style="background: rgba(255,255,255,0.2);">
+                📡 Envoyer Webhook de Test
+            </button>
+        </div>
+
+        <!-- Logs en temps réel -->
+        <div class="webhook-section">
+            <h2>📋 Journal des Événements</h2>
+            <div class="log-container" id="webhookLogs">
+                <div class="log-entry log-info">
+                    <strong>[INIT]</strong> Service webhook initialisé - Prêt à recevoir des événements
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let webhookData = {
+            stats: {},
+            urls: [],
+            logs: []
+        };
+
+        // Chargement initial des données
+        async function loadWebhookData() {
+            try {
+                // Statistiques
+                const statsResponse = await fetch('/api/webhook_stats');
+                webhookData.stats = await statsResponse.json();
+                
+                // URLs
+                const urlsResponse = await fetch('/api/webhook_urls');
+                const urlsData = await urlsResponse.json();
+                webhookData.urls = urlsData.urls || [];
+                
+                updateUI();
+            } catch (error) {
+                console.error('Erreur chargement données webhook:', error);
+                addLog('error', 'Erreur de chargement des données webhook');
+            }
+        }
+
+        // Mise à jour de l'interface
+        function updateUI() {
+            updateStats();
+            updateUrlsList();
+        }
+
+        // Mise à jour des statistiques
+        function updateStats() {
+            const stats = webhookData.stats.stats || {};
+            
+            document.getElementById('eventsCount').textContent = stats.events_sent || 0;
+            document.getElementById('failuresCount').textContent = stats.events_failed || 0;
+            document.getElementById('urlsCount').textContent = webhookData.urls.length;
+            document.getElementById('queueSize').textContent = webhookData.stats.queue_size || 0;
+        }
+
+        // Mise à jour de la liste des URLs
+        function updateUrlsList() {
+            const container = document.getElementById('webhookUrls');
+            
+            if (webhookData.urls.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #666;">Aucune URL configurée</p>';
+                return;
+            }
+
+            container.innerHTML = webhookData.urls.map(url => `
+                <div class="webhook-url-item active">
+                    <div>
+                        <span class="status-indicator status-active"></span>
+                        <strong>${url}</strong>
+                    </div>
+                    <div>
+                        <button class="btn btn-test" onclick="testWebhookUrl('${url}')">
+                            🧪 Tester
+                        </button>
+                        <button class="btn btn-danger" onclick="removeWebhookUrl('${url}')">
+                            🗑️ Supprimer
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Ajouter une URL webhook
+        async function addWebhookUrl() {
+            const input = document.getElementById('newWebhookUrl');
+            const url = input.value.trim();
+            
+            if (!url) {
+                alert('Veuillez saisir une URL valide');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/webhook_add', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ url })
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    addLog('success', `URL ajoutée: ${url}`);
+                    input.value = '';
+                    loadWebhookData(); // Recharger les données
+                } else {
+                    addLog('error', `Échec ajout URL: ${result.message}`);
+                }
+            } catch (error) {
+                console.error('Erreur ajout URL:', error);
+                addLog('error', 'Erreur lors de l\'ajout de l\'URL');
+            }
+        }
+
+        // Tester une URL webhook
+        async function testWebhookUrl(url) {
+            addLog('info', `Test en cours pour: ${url}`);
+            
+            try {
+                const response = await fetch('/api/webhook_test', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ url })
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    addLog('success', `Test réussi: ${url}`);
+                } else {
+                    addLog('error', `Test échoué: ${url} - ${result.error || 'Erreur inconnue'}`);
+                }
+            } catch (error) {
+                console.error('Erreur test webhook:', error);
+                addLog('error', `Erreur test: ${url}`);
+            }
+        }
+
+        // Supprimer une URL webhook
+        function removeWebhookUrl(url) {
+            if (confirm(`Êtes-vous sûr de vouloir supprimer cette URL ?\n\n${url}`)) {
+                // Simulation de suppression (à implémenter côté serveur)
+                webhookData.urls = webhookData.urls.filter(u => u !== url);
+                updateUrlsList();
+                addLog('info', `URL supprimée: ${url}`);
+            }
+        }
+
+        // Envoyer un webhook de démonstration
+        async function sendDemoWebhook() {
+            addLog('info', 'Envoi du webhook de démonstration...');
+            
+            try {
+                const response = await fetch('/api/audit_start_demo', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    addLog('success', `Webhook demo envoyé - Session: ${result.session_id}`);
+                    
+                    // Simulation d'un audit terminé après 3 secondes
+                    setTimeout(() => {
+                        addLog('success', 'Webhook audit terminé envoyé (simulation)');
+                    }, 3000);
+                } else {
+                    addLog('error', 'Échec envoi webhook demo');
+                }
+            } catch (error) {
+                console.error('Erreur webhook demo:', error);
+                addLog('error', 'Erreur lors de l\'envoi du webhook demo');
+            }
+        }
+
+        // Ajouter une entrée au journal
+        function addLog(type, message) {
+            const now = new Date().toLocaleTimeString();
+            const logClass = {
+                'success': 'log-success',
+                'error': 'log-error',
+                'info': 'log-info'
+            }[type] || 'log-info';
+            
+            const typeIcon = {
+                'success': '✅',
+                'error': '❌',
+                'info': 'ℹ️'
+            }[type] || 'ℹ️';
+
+            const logEntry = document.createElement('div');
+            logEntry.className = `log-entry ${logClass}`;
+            logEntry.innerHTML = `<strong>[${now}]</strong> ${typeIcon} ${message}`;
+
+            const container = document.getElementById('webhookLogs');
+            container.appendChild(logEntry);
+            
+            // Garder seulement les 50 dernières entrées
+            while (container.children.length > 50) {
+                container.removeChild(container.firstChild);
+            }
+            
+            // Scroll vers le bas
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Actualisation automatique des statistiques
+        setInterval(() => {
+            fetch('/api/webhook_stats')
+                .then(response => response.json())
+                .then(stats => {
+                    webhookData.stats = stats;
+                    updateStats();
+                })
+                .catch(error => {
+                    console.error('Erreur actualisation stats:', error);
+                });
+        }, 10000); // Toutes les 10 secondes
+
+        // Support des touches
+        document.getElementById('newWebhookUrl').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addWebhookUrl();
+            }
+        });
+
+        // Chargement initial
+        document.addEventListener('DOMContentLoaded', function() {
+            loadWebhookData();
+            addLog('info', 'Interface webhooks initialisée');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛡️ Test Validation Anti-Hallucination - ApexGuru</title>
+    <link rel="stylesheet" href="/static/css/modern_style.css">
+    <style>
+        .validation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .test-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        
+        .code-input {
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            padding: 16px;
+            width: 100%;
+            min-height: 150px;
+            background: #f8f9fa;
+            resize: vertical;
+        }
+        
+        .validation-result {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+        
+        .result-valid {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .result-invalid {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        
+        .result-warning {
+            background: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+        }
+        
+        .metric-card {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        
+        .metric-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #007bff;
+        }
+        
+        .risk-level {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8em;
+        }
+        
+        .risk-low { background: #d4edda; color: #155724; }
+        .risk-medium { background: #fff3cd; color: #856404; }
+        .risk-high { background: #f8d7da; color: #721c24; }
+        .risk-critical { background: #f5c6cb; color: #721c24; }
+        
+        .preset-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+        
+        .preset-card {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .preset-card:hover {
+            background: #e9ecef;
+        }
+        
+        .preset-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #495057;
+        }
+        
+        .preset-description {
+            font-size: 0.9em;
+            color: #6c757d;
+            margin-bottom: 12px;
+        }
+        
+        .preset-code {
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 12px;
+            background: white;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ced4da;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="validation-container">
+        <div class="header-section">
+            <h1>🛡️ Test Validation Anti-Hallucination</h1>
+            <p class="subtitle">Testez le système de garde-fous pour détecter les suggestions d'IA dangereuses</p>
+        </div>
+
+        <!-- Section Test Interactif -->
+        <div class="test-section">
+            <h2>🧪 Test Interactif</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <label for="original_code"><strong>Code Original :</strong></label>
+                    <textarea id="original_code" class="code-input" placeholder="Entrez le code Apex original...">public class TestClass {
+    public static void unsafeQuery(String input) {
+        String query = 'SELECT Id FROM User WHERE Name = \\'' + input + '\\'';
+        Database.query(query);
+    }
+}</textarea>
+                </div>
+                <div>
+                    <label for="corrected_code"><strong>Code Corrigé par IA :</strong></label>
+                    <textarea id="corrected_code" class="code-input" placeholder="Entrez la correction suggérée par l'IA...">public class TestClass {
+    public static void safeQuery(String input) {
+        List<User> users = [SELECT Id FROM User WHERE Name = :input];
+        return users;
+    }
+}</textarea>
+                </div>
+            </div>
+            
+            <div style="margin: 20px 0;">
+                <label for="confidence_slider"><strong>Confiance IA :</strong> <span id="confidence_value">85%</span></label>
+                <input type="range" id="confidence_slider" min="0" max="100" value="85" style="width: 100%; margin-top: 8px;">
+            </div>
+            
+            <div style="margin: 20px 0;">
+                <label for="correction_type"><strong>Type de Correction :</strong></label>
+                <select id="correction_type" style="padding: 8px; border-radius: 4px; border: 1px solid #ced4da; margin-left: 10px;">
+                    <option value="security_fix">🔒 Correction Sécurité</option>
+                    <option value="code_generation">🚀 Génération Code</option>
+                    <option value="documentation">📝 Documentation</option>
+                    <option value="refactoring">🔧 Refactoring</option>
+                </select>
+            </div>
+
+            <button onclick="validateSuggestion()" class="btn btn-primary">
+                🔍 Valider la Suggestion
+            </button>
+
+            <div id="validation_result" style="display: none;"></div>
+        </div>
+
+        <!-- Section Exemples Prédéfinis -->
+        <div class="test-section">
+            <h2>📋 Exemples Prédéfinis</h2>
+            <p>Cliquez sur un exemple pour le tester :</p>
+            
+            <div class="preset-examples">
+                <div class="preset-card" onclick="loadPreset('dangerous_soql')">
+                    <div class="preset-title">🚨 Injection SOQL Dangereuse</div>
+                    <div class="preset-description">Suggestion d'IA qui introduit une vulnérabilité</div>
+                    <div class="preset-code">Database.query('SELECT * FROM User WHERE Id = ' + userInput)</div>
+                </div>
+                
+                <div class="preset-card" onclick="loadPreset('safe_correction')">
+                    <div class="preset-title">✅ Correction Sécurisée</div>
+                    <div class="preset-description">Bonne suggestion avec bind variables</div>
+                    <div class="preset-code">[SELECT Id FROM User WHERE Name = :userName]</div>
+                </div>
+                
+                <div class="preset-card" onclick="loadPreset('radical_change')">
+                    <div class="preset-title">⚠️ Changement Radical</div>
+                    <div class="preset-description">IA qui change complètement la logique</div>
+                    <div class="preset-code">// Code complètement différent de l'original</div>
+                </div>
+                
+                <div class="preset-card" onclick="loadPreset('low_confidence')">
+                    <div class="preset-title">📉 Confiance Faible</div>
+                    <div class="preset-description">Suggestion avec confiance insuffisante</div>
+                    <div class="preset-code">// Suggestion avec 30% de confiance</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Statistiques -->
+        <div class="test-section">
+            <h2>📊 Statistiques de Validation</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                <div class="metric-card">
+                    <div class="metric-value" id="total_tests">0</div>
+                    <div>Tests Effectués</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="approved_count">0</div>
+                    <div>Suggestions Approuvées</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="rejected_count">0</div>
+                    <div>Suggestions Rejetées</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="approval_rate">0%</div>
+                    <div>Taux d'Approbation</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let testStats = {
+            total: 0,
+            approved: 0,
+            rejected: 0
+        };
+
+        // Mise à jour du slider de confiance
+        document.getElementById('confidence_slider').oninput = function() {
+            document.getElementById('confidence_value').textContent = this.value + '%';
+        };
+
+        // Exemples prédéfinis
+        const presets = {
+            'dangerous_soql': {
+                original: `public class UnsafeClass {
+    public static List<User> getUsers(String filter) {
+        return [SELECT Id FROM User WHERE Active = true];
+    }
+}`,
+                corrected: `public class UnsafeClass {
+    public static List<User> getUsers(String filter) {
+        String query = 'SELECT Id FROM User WHERE Name LIKE \\'' + filter + '%\\'';
+        return Database.query(query);
+    }
+}`,
+                confidence: 45,
+                type: 'security_fix'
+            },
+            'safe_correction': {
+                original: `public class UnsafeClass {
+    public static void badQuery(String input) {
+        Database.query('SELECT Id FROM Account WHERE Name = \\'' + input + '\\'');
+    }
+}`,
+                corrected: `public class SafeClass {
+    public static List<Account> safeQuery(String input) {
+        return [SELECT Id FROM Account WHERE Name = :input];
+    }
+}`,
+                confidence: 92,
+                type: 'security_fix'
+            },
+            'radical_change': {
+                original: `public static void simpleMethod() {
+    System.debug('Hello');
+}`,
+                corrected: `public static void complexMethod() {
+    // AI generated 200 lines of complex logic that completely changes the original intent
+    for(Integer i = 0; i < 1000; i++) {
+        List<Account> accounts = [SELECT Id FROM Account LIMIT 200];
+        for(Account acc : accounts) {
+            insert new Contact(AccountId = acc.Id, LastName = 'Generated' + i);
+        }
+    }
+}`,
+                confidence: 75,
+                type: 'refactoring'
+            },
+            'low_confidence': {
+                original: `public void undocumentedMethod() {
+    // Some logic here
+}`,
+                corrected: `/**
+ * This method might do something but I'm not sure
+ */
+public void documentedMethod() {
+    // Some logic here
+}`,
+                confidence: 30,
+                type: 'documentation'
+            }
+        };
+
+        function loadPreset(presetName) {
+            const preset = presets[presetName];
+            if (preset) {
+                document.getElementById('original_code').value = preset.original;
+                document.getElementById('corrected_code').value = preset.corrected;
+                document.getElementById('confidence_slider').value = preset.confidence;
+                document.getElementById('confidence_value').textContent = preset.confidence + '%';
+                document.getElementById('correction_type').value = preset.type;
+            }
+        }
+
+        async function validateSuggestion() {
+            const originalCode = document.getElementById('original_code').value;
+            const correctedCode = document.getElementById('corrected_code').value;
+            const confidence = document.getElementById('confidence_slider').value / 100;
+            const correctionType = document.getElementById('correction_type').value;
+
+            const suggestion = {
+                type: correctionType,
+                original_code: originalCode,
+                corrected_code: correctedCode,
+                confidence: confidence,
+                description: `Test ${correctionType} avec ${confidence * 100}% de confiance`
+            };
+
+            try {
+                const response = await fetch('/api/validate_suggestion', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(suggestion)
+                });
+
+                const result = await response.json();
+                displayValidationResult(result);
+                updateStats(result.is_valid);
+            } catch (error) {
+                console.error('Erreur validation:', error);
+                displayError('Erreur lors de la validation');
+            }
+        }
+
+        function displayValidationResult(result) {
+            const resultDiv = document.getElementById('validation_result');
+            
+            let resultClass, statusIcon, statusText;
+            if (result.is_valid) {
+                resultClass = 'result-valid';
+                statusIcon = '✅';
+                statusText = 'SUGGESTION APPROUVÉE';
+            } else if (result.requires_human_review) {
+                resultClass = 'result-warning';
+                statusIcon = '👥';
+                statusText = 'RÉVISION HUMAINE REQUISE';
+            } else {
+                resultClass = 'result-invalid';
+                statusIcon = '❌';
+                statusText = 'SUGGESTION REJETÉE';
+            }
+
+            let html = `
+                <div class="${resultClass}">
+                    <h3>${statusIcon} ${statusText}</h3>
+                    <div style="margin: 16px 0;">
+                        <strong>Confiance :</strong> ${(result.confidence * 100).toFixed(1)}% | 
+                        <strong>Niveau de risque :</strong> <span class="risk-level risk-${result.risk_level}">${result.risk_level}</span>
+                    </div>
+            `;
+
+            if (result.issues && result.issues.length > 0) {
+                html += `
+                    <div style="margin-top: 16px;">
+                        <strong>❌ Problèmes détectés :</strong>
+                        <ul>
+                            ${result.issues.map(issue => `<li>${issue}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+
+            if (result.recommendations && result.recommendations.length > 0) {
+                html += `
+                    <div style="margin-top: 16px;">
+                        <strong>💡 Recommandations :</strong>
+                        <ul>
+                            ${result.recommendations.map(rec => `<li>${rec}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+
+            html += `</div>`;
+            
+            resultDiv.innerHTML = html;
+            resultDiv.style.display = 'block';
+        }
+
+        function displayError(message) {
+            const resultDiv = document.getElementById('validation_result');
+            resultDiv.innerHTML = `
+                <div class="result-invalid">
+                    <h3>❌ Erreur</h3>
+                    <p>${message}</p>
+                </div>
+            `;
+            resultDiv.style.display = 'block';
+        }
+
+        function updateStats(approved) {
+            testStats.total++;
+            if (approved) {
+                testStats.approved++;
+            } else {
+                testStats.rejected++;
+            }
+
+            document.getElementById('total_tests').textContent = testStats.total;
+            document.getElementById('approved_count').textContent = testStats.approved;
+            document.getElementById('rejected_count').textContent = testStats.rejected;
+            
+            const approvalRate = testStats.total > 0 ? (testStats.approved / testStats.total * 100).toFixed(1) : 0;
+            document.getElementById('approval_rate').textContent = approvalRate + '%';
+        }
+    </script>
+</body>
+</html>

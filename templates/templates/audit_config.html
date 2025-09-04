@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexGuru - Configuration de l'Audit</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <img src="/favicon.png" alt="ApexGuru" style="width: 40px; height: 40px; flex-shrink: 0;">
+                        <h1 style="margin: 0; font-size: 1.8rem; color: #2c3e50;">ApexGuru</h1>
+                    </div>
+                    <p>Configuration de l'audit automatisé</p>
+                </div>
+                <a href="/" class="btn btn-outline">
+                    🏠 Accueil
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert {{ 'error' if category == 'error' else category }} fade-in">
+                            {% if category == 'success' %}✅{% elif category == 'error' %}❌{% elif category == 'warning' %}⚠️{% else %}ℹ️{% endif %}
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">🔍 Fichiers Détectés</h2>
+                    <p class="card-description">
+                        {{ apex_files|length }} fichier(s) Apex trouvé(s) dans votre archive
+                    </p>
+                </div>
+                <div class="card-body">
+                    <div class="file-list">
+                        {% for file in apex_files %}
+                            <div class="file-item">
+                                <span class="file-icon">
+                                    {% if file.endswith('.cls') %}📄{% else %}⚡{% endif %}
+                                </span>
+                                <span class="file-name">{{ file }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <form id="audit-form" method="POST" action="{{ url_for('start_audit') }}">
+                <input type="hidden" name="project_id" value="{{ project_id }}">
+                <input type="hidden" name="extract_path" value="{{ extract_path }}">
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">⚙️ Options d'Audit</h2>
+                        <p class="card-description">
+                            Sélectionnez les analyses que vous souhaitez effectuer
+                        </p>
+                    </div>
+                    <div class="card-body">
+                        <div class="results-grid">
+                            <!-- Analyse -->
+                            <div class="option-group">
+                                <h3>🔍 Analyse</h3>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="security_analysis" checked>
+                                    <span class="checkmark"></span>
+                                    Analyse de sécurité
+                                    <small>Détection des vulnérabilités SOQL, XSS, etc.</small>
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="code_quality" checked>
+                                    <span class="checkmark"></span>
+                                    Qualité du code
+                                    <small>Bonnes pratiques, complexité, maintenabilité</small>
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="detect_dead_code" checked>
+                                    <span class="checkmark"></span>
+                                    Détection du code mort
+                                    <small>Variables non utilisées, méthodes inutiles</small>
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="check_test_coverage">
+                                    <span class="checkmark"></span>
+                                    Couverture de tests
+                                    <small>Analyse de la couverture existante</small>
+                                </label>
+                            </div>
+
+                            <!-- Corrections -->
+                            <div class="option-group">
+                                <h3>🔧 Corrections</h3>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="generate_corrections" checked>
+                                    <span class="checkmark"></span>
+                                    Générer des corrections
+                                    <small>Corrections automatiques des problèmes détectés</small>
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="batch_corrections" checked>
+                                    <span class="checkmark"></span>
+                                    Corrections par lots
+                                    <small>Application intelligente de corrections multiples</small>
+                                </label>
+                            </div>
+
+                            <!-- Documentation -->
+                            <div class="option-group">
+                                <h3>📚 Documentation</h3>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="add_comments">
+                                    <span class="checkmark"></span>
+                                    Ajouter des commentaires
+                                    <small>Commentaires automatiques pour méthodes</small>
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="generate_documentation">
+                                    <span class="checkmark"></span>
+                                    Générer la documentation
+                                    <small>Documentation complète des classes</small>
+                                </label>
+                            </div>
+
+                            <!-- Tests -->
+                            <div class="option-group">
+                                <h3>🧪 Tests</h3>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="generate_tests">
+                                    <span class="checkmark"></span>
+                                    Générer des tests
+                                    <small>Tests unitaires automatiques</small>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        🚀 Démarrer l'Audit
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    
+    <style>
+        .file-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .file-icon {
+            font-size: 1.2rem;
+        }
+        
+        .option-group {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .option-group h3 {
+            margin: 0 0 15px 0;
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .checkbox-option {
+            display: block;
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        
+        .checkbox-option input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+        
+        .checkmark {
+            position: absolute;
+            top: 2px;
+            left: 0;
+            height: 20px;
+            width: 20px;
+            background-color: #fff;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .checkbox-option:hover input ~ .checkmark {
+            border-color: #4CAF50;
+        }
+        
+        .checkbox-option input:checked ~ .checkmark {
+            background-color: #4CAF50;
+            border-color: #4CAF50;
+        }
+        
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+        
+        .checkbox-option input:checked ~ .checkmark:after {
+            display: block;
+        }
+        
+        .checkbox-option .checkmark:after {
+            left: 6px;
+            top: 2px;
+            width: 6px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+        
+        .checkbox-option small {
+            display: block;
+            color: #666;
+            font-size: 0.8rem;
+            margin-top: 2px;
+        }
+        
+        .results-grid {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test RAG - ApexGuru</title>
+    <link rel="stylesheet" href="static/style.css">
+    <style>
+        .rag-test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .test-section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .test-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .test-button:hover {
+            background: #0056b3;
+        }
+        
+        .result-box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 15px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-available { background-color: #28a745; }
+        .status-unavailable { background-color: #dc3545; }
+        .status-degraded { background-color: #ffc107; }
+        
+        .recommendations-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .recommendations-list li {
+            background: #e7f3ff;
+            margin: 5px 0;
+            padding: 10px;
+            border-left: 4px solid #007bff;
+            border-radius: 0 5px 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <img src="/favicon.png" alt="ApexGuru" style="width: 32px; height: 32px; flex-shrink: 0;">
+                <h1 style="margin: 0; color: #2c3e50;">🔍 ApexGuru - Test RAG</h1>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">🏠 Accueil</a>
+            <a href="/monitoring">📊 Monitoring</a>
+            <a href="/history">📋 Historique</a>
+            <a href="/webhooks">🔗 Webhooks</a>
+        </div>
+    </nav>
+
+    <div class="rag-test-container">
+        <div class="test-section">
+            <h2>🧠 Statut du Système RAG</h2>
+            <p>Vérifiez l'état du système de Retrieval-Augmented Generation d'ApexGuru.</p>
+            <button class="test-button" onclick="testRAGStatus()">Vérifier le Statut RAG</button>
+            <div id="status-result" class="result-box" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>🔍 Recherche dans la Base de Connaissances</h2>
+            <p>Testez la recherche dans la base de connaissances Apex avec des requêtes spécialisées.</p>
+            <input type="text" id="search-query" class="test-input" placeholder="Ex: injection SOQL sécurité, performance bulk, test coverage..." value="injection SOQL sécurité">
+            <br>
+            <select id="search-category" class="test-input" style="width: auto;">
+                <option value="">Toutes les catégories</option>
+                <option value="security">Sécurité</option>
+                <option value="performance">Performance</option>
+                <option value="testing">Tests</option>
+                <option value="error_handling">Gestion d'erreurs</option>
+            </select>
+            <button class="test-button" onclick="testRAGSearch()">Rechercher</button>
+            <div id="search-result" class="result-box" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>📝 Génération de Contexte pour Code Apex</h2>
+            <p>Testez la génération de contexte intelligent pour l'analyse de code Apex.</p>
+            <textarea id="apex-code" class="test-input" rows="6" placeholder="Collez votre code Apex ici...">public class AccountService {
+    public static void updateAccounts(String userInput) {
+        String query = 'SELECT Id FROM Account WHERE Name = \\'' + userInput + '\\'';
+        List<Account> accounts = Database.query(query);
+        for (Account acc : accounts) {
+            acc.Type = 'Customer';
+            update acc;
+        }
+    }
+}</textarea>
+            <button class="test-button" onclick="testRAGContext()">Analyser le Code</button>
+            <div id="context-result" class="result-box" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>📊 Métriques RAG</h2>
+            <p>Consultez les métriques détaillées du système RAG.</p>
+            <button class="test-button" onclick="testRAGMetrics()">Afficher les Métriques</button>
+            <div id="metrics-result" class="result-box" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        async function makeAPICall(url) {
+            try {
+                const response = await fetch(url);
+                const data = await response.text();
+                
+                try {
+                    return JSON.parse(data);
+                } catch (e) {
+                    return { error: true, message: 'Réponse non-JSON', raw: data };
+                }
+            } catch (error) {
+                return { error: true, message: error.message };
+            }
+        }
+
+        function displayResult(elementId, data) {
+            const element = document.getElementById(elementId);
+            element.style.display = 'block';
+            
+            if (data.error) {
+                element.innerHTML = `❌ Erreur: ${data.message}\n\n${data.raw || ''}`;
+                element.style.background = '#ffe6e6';
+            } else {
+                element.innerHTML = JSON.stringify(data, null, 2);
+                element.style.background = '#f8f9fa';
+            }
+        }
+
+        async function testRAGStatus() {
+            const data = await makeAPICall('/api/rag/status');
+            displayResult('status-result', data);
+            
+            // Mise à jour de l'indicateur de statut
+            if (!data.error && data.available) {
+                document.querySelector('.nav-brand h1').innerHTML = '🔍 ApexGuru - Test RAG <span class="status-indicator status-available"></span>';
+            } else {
+                document.querySelector('.nav-brand h1').innerHTML = '🔍 ApexGuru - Test RAG <span class="status-indicator status-unavailable"></span>';
+            }
+        }
+
+        async function testRAGSearch() {
+            const query = document.getElementById('search-query').value;
+            const category = document.getElementById('search-category').value;
+            
+            if (!query.trim()) {
+                alert('Veuillez saisir une requête de recherche');
+                return;
+            }
+            
+            let url = `/api/rag/search?q=${encodeURIComponent(query)}`;
+            if (category) {
+                url += `&category=${encodeURIComponent(category)}`;
+            }
+            
+            const data = await makeAPICall(url);
+            
+            if (!data.error && data.results) {
+                // Formatage spécialisé pour les résultats de recherche
+                let formattedResults = `🔍 Recherche: "${query}"\n`;
+                formattedResults += `📊 Résultats trouvés: ${data.count}\n\n`;
+                
+                if (data.results.length > 0) {
+                    data.results.forEach((result, index) => {
+                        formattedResults += `${index + 1}. [${result.relevance.toUpperCase()}] Score: ${result.score.toFixed(3)}\n`;
+                        formattedResults += `   Catégorie: ${result.metadata.category || 'N/A'}\n`;
+                        formattedResults += `   Type: ${result.metadata.type || 'N/A'}\n`;
+                        formattedResults += `   Contenu: ${result.content.substring(0, 200)}...\n`;
+                        if (result.highlighted_content) {
+                            formattedResults += `   Extrait: ${result.highlighted_content.substring(0, 150)}...\n`;
+                        }
+                        formattedResults += '\n';
+                    });
+                } else {
+                    formattedResults += '❌ Aucun résultat trouvé';
+                }
+                
+                document.getElementById('search-result').innerHTML = formattedResults;
+                document.getElementById('search-result').style.display = 'block';
+                document.getElementById('search-result').style.background = '#f8f9fa';
+            } else {
+                displayResult('search-result', data);
+            }
+        }
+
+        async function testRAGContext() {
+            const code = document.getElementById('apex-code').value;
+            
+            if (!code.trim()) {
+                alert('Veuillez saisir du code Apex');
+                return;
+            }
+            
+            const url = `/api/rag/context?code=${encodeURIComponent(code)}&type=apex`;
+            const data = await makeAPICall(url);
+            
+            if (!data.error && data.context) {
+                // Formatage spécialisé pour le contexte
+                let formattedContext = `📝 Analyse du code Apex:\n`;
+                formattedContext += `📊 Longueur du contexte: ${data.context_length} caractères\n\n`;
+                
+                formattedContext += `🧠 CONTEXTE GÉNÉRÉ:\n`;
+                formattedContext += `${data.context}\n\n`;
+                
+                if (data.recommendations && data.recommendations.length > 0) {
+                    formattedContext += `💡 RECOMMANDATIONS (${data.recommendations.length}):\n`;
+                    data.recommendations.forEach((rec, index) => {
+                        formattedContext += `${index + 1}. ${rec}\n`;
+                    });
+                }
+                
+                document.getElementById('context-result').innerHTML = formattedContext;
+                document.getElementById('context-result').style.display = 'block';
+                document.getElementById('context-result').style.background = '#f8f9fa';
+            } else {
+                displayResult('context-result', data);
+            }
+        }
+
+        async function testRAGMetrics() {
+            const data = await makeAPICall('/api/rag/metrics');
+            displayResult('metrics-result', data);
+        }
+
+        // Test automatique du statut au chargement
+        window.addEventListener('load', function() {
+            testRAGStatus();
+        });
+    </script>
+</body>
+</html>

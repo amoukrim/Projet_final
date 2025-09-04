@@ -1,0 +1,198 @@
+{
+  "success": true,
+  "audit_results": {
+    "execution_summary": {
+      "total_duration_seconds": 0,
+      "status": "running",
+      "phases_completed": [
+        "audit"
+      ],
+      "errors": [],
+      "timestamp": "2025-09-02T12:38:55.187675"
+    },
+    "audit_results": {
+      "files_analyzed": 20,
+      "security_issues": [],
+      "quality_issues": [
+        {
+          "file": "classes/TestClass1.cls",
+          "category": "quality",
+          "type": "code_quality",
+          "severity": "low",
+          "line": 2,
+          "column": 5,
+          "description": "Méthode sans documentation JavaDoc",
+          "suggestion": "Ajouter un commentaire JavaDoc décrivant la méthode",
+          "code_snippet": "public void method1(List<Account> accs) {",
+          "confidence": 0.7,
+          "rag_context": "Aucun contexte spécifique trouvé.",
+          "rag_recommendations": []
+        },
+        {
+          "file": "classes/TestClass2.cls",
+          "category": "quality",
+          "type": "code_quality",
+          "severity": "low",
+          "line": 2,
+          "column": 5,
+          "description": "Méthode sans documentation JavaDoc",
+          "suggestion": "Ajouter un commentaire JavaDoc décrivant la méthode",
+          "code_snippet": "public void method2(List<Account> accs) {",
+          "confidence": 0.7,
+          "rag_context": "Aucun contexte spécifique trouvé.",
+          "rag_recommendations": []
+        },
+        {
+          "file": "classes/TestClass3.cls",
+          "category": "quality",
+          "type": "code_quality",
+          "severity": "low",
+          "line": 2,
+          "column": 5,
+          "description": "Méthode sans documentation JavaDoc",
+          "suggestion": "Ajouter un commentaire JavaDoc décrivant la méthode",
+          "code_snippet": "public void method3(List<Account> accs) {",
+          "confidence": 0.7,
+          "rag_context": "Aucun contexte spécifique trouvé.",
+          "rag_recommendations": []
+        },
+        {
+          "file": "classes/TestClass4.cls",
+          "category": "quality",
+          "type": "code_quality",
+          "severity": "low",
+          "line": 2,
+          "column": 5,
+          "description": "Méthode sans documentation JavaDoc",
+          "suggestion": "Ajouter un commentaire JavaDoc décrivant la méthode",
+          "code_snippet": "public void method4(List<Account> accs) {",
+          "confidence": 0.7,
+          "rag_context": "Aucun contexte spécifique trouvé.",
+          "rag_recommendations": []
+        },
+        {
+          "file": "classes/TestClass5.cls",
+          "category": "quality",
+          "type": "code_quality",
+          "severity": "low",
+          "line": 2,
+          "column": 5,
+          "description": "Méthode sans documentation JavaDoc",
+          "suggestion": "Ajouter un commentaire JavaDoc décrivant la méthode",
+          "code_snippet": "public void method5(List<Account> accs) {",
+          "confidence": 0.7,
+          "rag_context": "Aucun contexte spécifique trouvé.",
+          "rag_recommendations": []
+        },
+        {
+          "file": "classes/TestClass6.cls",
+          "category": "quality",
+          "type": "code_quality",
+          "severity": "low",
+          "line": 2,
+          "column": 5,
+          "description": "Méthode sans documentation JavaDoc",
+          "suggestion": "Ajouter un commentaire JavaDoc décrivant la méthode",
+          "code_snippet": "public void method6(List<Account> accs) {",
+          "confidence": 0.7,
+          "rag_context": "Aucun contexte spécifique trouvé.",
+          "rag_recommendations": []
+        },
+        {
+          "file": "classes/TestClass7.cls",
+          "category": "quality",
+          "type": "code_quality",
+          "severity": "low",
+          "line": 2,
+          "column": 5,
+          "description": "Méthode sans documentation JavaDoc",
+          "suggestion": "Ajouter un commentaire JavaDoc décrivant la méthode",
+          "code_snippet": "public void method7(List<Account> accs) {",
+          "confidence": 0.7,
+          "rag_context": "Aucun contexte spécifique trouvé.",
+          "rag_recommendations": []
+        },
+        {
+          "file": "classes/TestClass8.cls",
+          "category": "quality",
+          "type": "code_quality",
+          "severity": "low",
+          "line": 2,
+          "column": 5,
+          "description": "Méthode sans documentation JavaDoc",
+          "suggestion": "Ajouter un commentaire JavaDoc décrivant la méthode",
+          "code_snippet": "public void method8(List<Account> accs) {",
+          "confidence": 0.7,
+          "rag_context": "Aucun contexte spécifique trouvé.",
+          "rag_recommendations": []
+        },
+        {
+          "file": "classes/TestClass9.cls",
+          "category": "quality",
+          "type": "code_quality",
+          "severity": "low",
+          "line": 2,
+          "column": 5,
+          "description": "Méthode sans documentation JavaDoc",
+          "suggestion": "Ajouter un commentaire JavaDoc décrivant la méthode",
+          "code_snippet": "public void method9(List<Account> accs) {",
+          "confidence": 0.7,
+          "rag_context": "Aucun contexte spécifique trouvé.",
+          "rag_recommendations": []
+        },
+        {
+          "file": "classes/TestClass10.cls",
+          "category": "quality",
+          "type": "code_quality",
+          "severity": "low",
+          "line": 2,
+          "column": 5,
+          "description": "Méthode sans documentation JavaDoc",
+          "suggestion": "Ajouter un commentaire JavaDoc décrivant la méthode",
+          "code_snippet": "public void method10(List<Account> accs) {",
+          "confidence": 0.7,
+          "rag_context": "Aucun contexte spécifique trouvé.",
+          "rag_recommendations": []
+        }
+      ],
+      "dead_code": [],
+      "test_coverage": {},
+      "execution_time_seconds": 0.007491,
+      "timestamp": "2025-09-02T12:38:55.179019",
+      "summary": {
+        "total_issues": 10,
+        "critical_issues": 0,
+        "score": 80,
+        "rag_global_context": "=== CONNAISSANCES APEX ===\n**Sharing Classes:**\nLes classes Apex doivent explicitement définir leur mode de partage:\n- 'with sharing': Respecte les règles de partage utilisateur\n- 'without sharing': Ignore les règles de partage (à utiliser avec précaution)  \n- 'inherited sharing': Hérite du contexte appelant (Apex 40.0+)\n\n**Exception Handling:**\nGestion appropriée des exceptions en Apex:\n- Capturer des exceptions spécifiques plutôt que Exception générique\n- Logger les erreurs pour le debugging\n- Implémenter une stratégie de rollback si nécessaire\n\n**Test Coverage:**\nBonnes pratiques pour les tests Apex:\n- Viser 75%+ de couverture de code\n- Créer des données de test dans @testSetup\n- Utiliser Test.startTest() et Test.stopTest()\n- Tester les cas positifs et négatifs\n- Utiliser System.runAs() pour tester différents profils\n\n",
+        "rag_enabled": true
+      }
+    },
+    "correction_results": {},
+    "summary": {
+      "files_analyzed": 20,
+      "total_issues_found": 10,
+      "security_issues": 0,
+      "quality_issues": 10,
+      "corrections_applied": 0,
+      "overall_score": 50,
+      "improvement_percentage": 0
+    },
+    "recommendations": [
+      "QUALITÉ: 10 problèmes de qualité détectés. Refactorisation recommandée pour améliorer la maintenabilité."
+    ]
+  },
+  "report_html": "\n        <!DOCTYPE html>\n        <html lang=\"fr\">\n        <head>\n            <meta charset=\"UTF-8\">\n            <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n            <title>Rapport d'Audit ApexGuru</title>\n            <style>\n                body { \n                    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; \n                    margin: 0; \n                    padding: 0; \n                    background: #f8f9fa;\n                    color: #262730;\n                    display: flex;\n                    height: 100vh;\n                }\n                \n                .sidebar {\n                    width: 300px;\n                    background: white;\n                    border-right: 1px solid #e6eaf1;\n                    padding: 2rem 0;\n                    position: fixed;\n                    height: 100vh;\n                    overflow-y: auto;\n                }\n                \n                .sidebar-header {\n                    padding: 0 2rem 2rem;\n                    border-bottom: 1px solid #e6eaf1;\n                    margin-bottom: 2rem;\n                }\n                \n                .sidebar-header h1 {\n                    font-size: 1.5rem;\n                    color: #ff6b35;\n                    margin-bottom: 0.5rem;\n                }\n                \n                .subtitle {\n                    color: #6c757d;\n                    font-size: 0.9rem;\n                }\n                \n                .sidebar-nav {\n                    padding: 0 1rem;\n                }\n                \n                .nav-item {\n                    display: block;\n                    padding: 0.75rem 1rem;\n                    color: #6c757d;\n                    text-decoration: none;\n                    border-radius: 0.5rem;\n                    margin-bottom: 0.25rem;\n                    transition: all 0.2s;\n                }\n                \n                .nav-item:hover {\n                    background: #f8f9fa;\n                    color: #ff6b35;\n                    transform: translateX(5px);\n                }\n                \n                .nav-item.active {\n                    background: #ff6b35;\n                    color: white;\n                }\n                \n                .main-content {\n                    flex: 1;\n                    margin-left: 300px;\n                    padding: 2rem;\n                    overflow-y: auto;\n                }\n                \n                .container { max-width: 1200px; margin: 0 auto; }\n                .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 12px; text-align: center; margin-bottom: 30px; }\n                .header h1 { margin: 0; font-size: 2.5em; }\n                .header p { margin: 10px 0 0 0; opacity: 0.9; }\n                .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }\n                .metric-card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-align: center; }\n                .metric-value { font-size: 2.5em; font-weight: bold; margin-bottom: 5px; }\n                .metric-label { color: #6c757d; font-size: 0.9em; }\n                .critical { color: #dc3545; }\n                .high { color: #fd7e14; }\n                .medium { color: #ffc107; }\n                .low { color: #28a745; }\n                .files-section { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }\n                .file-card { border: 1px solid #dee2e6; border-radius: 8px; margin-bottom: 20px; overflow: hidden; }\n                .file-header { background: #f8f9fa; padding: 15px; border-bottom: 1px solid #dee2e6; }\n                .file-name { font-weight: bold; color: #495057; }\n                .file-stats { color: #6c757d; font-size: 0.9em; margin-top: 5px; }\n                .issues-list { padding: 15px; }\n                .issue { margin-bottom: 15px; padding: 15px; border-radius: 8px; border-left: 4px solid; }\n                .issue.critical { background: #f8d7da; border-color: #dc3545; }\n                .issue.high { background: #ffeaa7; border-color: #fd7e14; }\n                .issue.medium { background: #fff3cd; border-color: #ffc107; }\n                .issue.low { background: #d1ecf1; border-color: #28a745; }\n                .issue-header { font-weight: bold; margin-bottom: 5px; }\n                .issue-description { margin-bottom: 10px; }\n                .issue-code { background: #f8f9fa; padding: 10px; border-radius: 4px; font-family: monospace; font-size: 0.9em; }\n                .no-issues { text-align: center; color: #28a745; padding: 20px; }\n            </style>\n        </head>\n        <body>\n            <div class=\"sidebar\">\n                <div class=\"sidebar-header\">\n                    <h1>🧠 ApexGuru</h1>\n                    <p class=\"subtitle\">Audit de Code Apex avec IA</p>\n                </div>\n                <nav class=\"sidebar-nav\">\n                    <a href=\"/\" class=\"nav-item\">🏠 Accueil</a>\n                    <a href=\"/upload\" class=\"nav-item\">📤 Upload & Audit</a>\n                    <a href=\"/monitoring\" class=\"nav-item\">📊 Monitoring</a>\n                    <a href=\"/history\" class=\"nav-item active\">📋 Historique</a>\n                    <a href=\"/webhooks\" class=\"nav-item\">🔗 Webhooks</a>\n                    <a href=\"/rag_test\" class=\"nav-item\">🧪 Test RAG</a>\n                    <a href=\"/rag_metrics\" class=\"nav-item\">📈 Métriques RAG</a>\n                    <a href=\"/custom_rules\" class=\"nav-item\">⚙️ Règles Perso</a>\n                    <a href=\"/config\" class=\"nav-item\">🔧 Configuration</a>\n                </nav>\n            </div>\n            \n            <div class=\"main-content\">\n                <div class=\"container\">\n                <div class=\"header\">\n                    <h1>🛡️ Rapport d'Audit ApexGuru</h1>\n                    <p>Généré le 02/09/2025 à 12:38:55</p>\n                </div>\n                \n                <div class=\"summary\">\n                    <div class=\"metric-card\">\n                        <div class=\"metric-value\">20</div>\n                        <div class=\"metric-label\">Fichiers Apex analysés</div>\n                    </div>\n                    <div class=\"metric-card\">\n                        <div class=\"metric-value\">10</div>\n                        <div class=\"metric-label\">Total des problèmes</div>\n                    </div>\n                    <div class=\"metric-card\">\n                        <div class=\"metric-value critical\">0</div>\n                        <div class=\"metric-label\">Problèmes critiques</div>\n                    </div>\n                    <div class=\"metric-card\">\n                        <div class=\"metric-value high\">0</div>\n                        <div class=\"metric-label\">Problèmes élevés</div>\n                    </div>\n                    <div class=\"metric-card\">\n                        <div class=\"metric-value medium\">0</div>\n                        <div class=\"metric-label\">Problèmes moyens</div>\n                    </div>\n                    <div class=\"metric-card\">\n                        <div class=\"metric-value low\">10</div>\n                        <div class=\"metric-label\">Problèmes mineurs</div>\n                    </div>\n                </div>\n                \n                <div class=\"files-section\">\n                    <h2>📁 Détail par fichier</h2>\n        \n                    <div class=\"file-card\">\n                        <div class=\"file-header\">\n                            <div class=\"file-name\">📄 TestClass1.cls</div>\n                            <div class=\"file-stats\">\n                                Fichier: classes/TestClass1.cls | \n                                Problèmes: 1\n                            </div>\n                        </div>\n                <div class=\"issues-list\">\n                            <div class=\"issue low\">\n                                <div class=\"issue-header\">\n                                    <span class=\"severity\">LOW</span>\n                                    <span class=\"category\" style=\"background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-left: 10px;\">quality</span>\n                                    - Ligne 2\n                                </div>\n                                <div class=\"issue-description\">Méthode sans documentation JavaDoc</div>\n                                <div class=\"issue-code\">public void method1(List<Account> accs) {</div>\n                                <div style=\"margin-top: 10px; color: #495057;\"><strong>Suggestion:</strong> Ajouter un commentaire JavaDoc décrivant la méthode</div>\n                            </div>\n                        </div></div>\n                    <div class=\"file-card\">\n                        <div class=\"file-header\">\n                            <div class=\"file-name\">📄 TestClass2.cls</div>\n                            <div class=\"file-stats\">\n                                Fichier: classes/TestClass2.cls | \n                                Problèmes: 1\n                            </div>\n                        </div>\n                <div class=\"issues-list\">\n                            <div class=\"issue low\">\n                                <div class=\"issue-header\">\n                                    <span class=\"severity\">LOW</span>\n                                    <span class=\"category\" style=\"background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-left: 10px;\">quality</span>\n                                    - Ligne 2\n                                </div>\n                                <div class=\"issue-description\">Méthode sans documentation JavaDoc</div>\n                                <div class=\"issue-code\">public void method2(List<Account> accs) {</div>\n                                <div style=\"margin-top: 10px; color: #495057;\"><strong>Suggestion:</strong> Ajouter un commentaire JavaDoc décrivant la méthode</div>\n                            </div>\n                        </div></div>\n                    <div class=\"file-card\">\n                        <div class=\"file-header\">\n                            <div class=\"file-name\">📄 TestClass3.cls</div>\n                            <div class=\"file-stats\">\n                                Fichier: classes/TestClass3.cls | \n                                Problèmes: 1\n                            </div>\n                        </div>\n                <div class=\"issues-list\">\n                            <div class=\"issue low\">\n                                <div class=\"issue-header\">\n                                    <span class=\"severity\">LOW</span>\n                                    <span class=\"category\" style=\"background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-left: 10px;\">quality</span>\n                                    - Ligne 2\n                                </div>\n                                <div class=\"issue-description\">Méthode sans documentation JavaDoc</div>\n                                <div class=\"issue-code\">public void method3(List<Account> accs) {</div>\n                                <div style=\"margin-top: 10px; color: #495057;\"><strong>Suggestion:</strong> Ajouter un commentaire JavaDoc décrivant la méthode</div>\n                            </div>\n                        </div></div>\n                    <div class=\"file-card\">\n                        <div class=\"file-header\">\n                            <div class=\"file-name\">📄 TestClass4.cls</div>\n                            <div class=\"file-stats\">\n                                Fichier: classes/TestClass4.cls | \n                                Problèmes: 1\n                            </div>\n                        </div>\n                <div class=\"issues-list\">\n                            <div class=\"issue low\">\n                                <div class=\"issue-header\">\n                                    <span class=\"severity\">LOW</span>\n                                    <span class=\"category\" style=\"background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-left: 10px;\">quality</span>\n                                    - Ligne 2\n                                </div>\n                                <div class=\"issue-description\">Méthode sans documentation JavaDoc</div>\n                                <div class=\"issue-code\">public void method4(List<Account> accs) {</div>\n                                <div style=\"margin-top: 10px; color: #495057;\"><strong>Suggestion:</strong> Ajouter un commentaire JavaDoc décrivant la méthode</div>\n                            </div>\n                        </div></div>\n                    <div class=\"file-card\">\n                        <div class=\"file-header\">\n                            <div class=\"file-name\">📄 TestClass5.cls</div>\n                            <div class=\"file-stats\">\n                                Fichier: classes/TestClass5.cls | \n                                Problèmes: 1\n                            </div>\n                        </div>\n                <div class=\"issues-list\">\n                            <div class=\"issue low\">\n                                <div class=\"issue-header\">\n                                    <span class=\"severity\">LOW</span>\n                                    <span class=\"category\" style=\"background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-left: 10px;\">quality</span>\n                                    - Ligne 2\n                                </div>\n                                <div class=\"issue-description\">Méthode sans documentation JavaDoc</div>\n                                <div class=\"issue-code\">public void method5(List<Account> accs) {</div>\n                                <div style=\"margin-top: 10px; color: #495057;\"><strong>Suggestion:</strong> Ajouter un commentaire JavaDoc décrivant la méthode</div>\n                            </div>\n                        </div></div>\n                    <div class=\"file-card\">\n                        <div class=\"file-header\">\n                            <div class=\"file-name\">📄 TestClass6.cls</div>\n                            <div class=\"file-stats\">\n                                Fichier: classes/TestClass6.cls | \n                                Problèmes: 1\n                            </div>\n                        </div>\n                <div class=\"issues-list\">\n                            <div class=\"issue low\">\n                                <div class=\"issue-header\">\n                                    <span class=\"severity\">LOW</span>\n                                    <span class=\"category\" style=\"background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-left: 10px;\">quality</span>\n                                    - Ligne 2\n                                </div>\n                                <div class=\"issue-description\">Méthode sans documentation JavaDoc</div>\n                                <div class=\"issue-code\">public void method6(List<Account> accs) {</div>\n                                <div style=\"margin-top: 10px; color: #495057;\"><strong>Suggestion:</strong> Ajouter un commentaire JavaDoc décrivant la méthode</div>\n                            </div>\n                        </div></div>\n                    <div class=\"file-card\">\n                        <div class=\"file-header\">\n                            <div class=\"file-name\">📄 TestClass7.cls</div>\n                            <div class=\"file-stats\">\n                                Fichier: classes/TestClass7.cls | \n                                Problèmes: 1\n                            </div>\n                        </div>\n                <div class=\"issues-list\">\n                            <div class=\"issue low\">\n                                <div class=\"issue-header\">\n                                    <span class=\"severity\">LOW</span>\n                                    <span class=\"category\" style=\"background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-left: 10px;\">quality</span>\n                                    - Ligne 2\n                                </div>\n                                <div class=\"issue-description\">Méthode sans documentation JavaDoc</div>\n                                <div class=\"issue-code\">public void method7(List<Account> accs) {</div>\n                                <div style=\"margin-top: 10px; color: #495057;\"><strong>Suggestion:</strong> Ajouter un commentaire JavaDoc décrivant la méthode</div>\n                            </div>\n                        </div></div>\n                    <div class=\"file-card\">\n                        <div class=\"file-header\">\n                            <div class=\"file-name\">📄 TestClass8.cls</div>\n                            <div class=\"file-stats\">\n                                Fichier: classes/TestClass8.cls | \n                                Problèmes: 1\n                            </div>\n                        </div>\n                <div class=\"issues-list\">\n                            <div class=\"issue low\">\n                                <div class=\"issue-header\">\n                                    <span class=\"severity\">LOW</span>\n                                    <span class=\"category\" style=\"background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-left: 10px;\">quality</span>\n                                    - Ligne 2\n                                </div>\n                                <div class=\"issue-description\">Méthode sans documentation JavaDoc</div>\n                                <div class=\"issue-code\">public void method8(List<Account> accs) {</div>\n                                <div style=\"margin-top: 10px; color: #495057;\"><strong>Suggestion:</strong> Ajouter un commentaire JavaDoc décrivant la méthode</div>\n                            </div>\n                        </div></div>\n                    <div class=\"file-card\">\n                        <div class=\"file-header\">\n                            <div class=\"file-name\">📄 TestClass9.cls</div>\n                            <div class=\"file-stats\">\n                                Fichier: classes/TestClass9.cls | \n                                Problèmes: 1\n                            </div>\n                        </div>\n                <div class=\"issues-list\">\n                            <div class=\"issue low\">\n                                <div class=\"issue-header\">\n                                    <span class=\"severity\">LOW</span>\n                                    <span class=\"category\" style=\"background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-left: 10px;\">quality</span>\n                                    - Ligne 2\n                                </div>\n                                <div class=\"issue-description\">Méthode sans documentation JavaDoc</div>\n                                <div class=\"issue-code\">public void method9(List<Account> accs) {</div>\n                                <div style=\"margin-top: 10px; color: #495057;\"><strong>Suggestion:</strong> Ajouter un commentaire JavaDoc décrivant la méthode</div>\n                            </div>\n                        </div></div>\n                    <div class=\"file-card\">\n                        <div class=\"file-header\">\n                            <div class=\"file-name\">📄 TestClass10.cls</div>\n                            <div class=\"file-stats\">\n                                Fichier: classes/TestClass10.cls | \n                                Problèmes: 1\n                            </div>\n                        </div>\n                <div class=\"issues-list\">\n                            <div class=\"issue low\">\n                                <div class=\"issue-header\">\n                                    <span class=\"severity\">LOW</span>\n                                    <span class=\"category\" style=\"background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-left: 10px;\">quality</span>\n                                    - Ligne 2\n                                </div>\n                                <div class=\"issue-description\">Méthode sans documentation JavaDoc</div>\n                                <div class=\"issue-code\">public void method10(List<Account> accs) {</div>\n                                <div style=\"margin-top: 10px; color: #495057;\"><strong>Suggestion:</strong> Ajouter un commentaire JavaDoc décrivant la méthode</div>\n                            </div>\n                        </div></div>\n                </div>\n                </div>\n            </div>\n        </body>\n        </html>\n        ",
+  "files_analyzed": 20,
+  "total_files": 20,
+  "duration": 0,
+  "zip_filename": "apex_test_project_large.zip",
+  "audit_date": "2025-09-02T12:38:55.187850",
+  "validation_info": {
+    "is_valid": true,
+    "errors": [],
+    "warnings": [],
+    "file_count": 20,
+    "apex_file_count": 20,
+    "total_size": 3634
+  }
+}

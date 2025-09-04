@@ -1,0 +1,87 @@
+(apexguru_env) D:\GenAi\Week15\ApexAuditGuru_final>python simple_server.py
+🧠 Système RAG activé
+🚀 Démarrage d'ApexGuru (Interface Améliorée)
+==================================================
+✨ Fonctionnalités démontrées:
+📊 Interface de monitoring système
+📋 Historique des audits
+🔄 Barres de progression détaillées
+🎨 Interface utilisateur modernisée
+🌐 Navigation améliorée
+🧠 Système RAG intégré (IA contextuelle)
+==================================================
+🌐 Serveur disponible sur: http://localhost:5000
+📍 Pages disponibles:
+  • http://localhost:5000/ (Accueil)
+  • http://localhost:5000/monitoring (Monitoring)
+  • http://localhost:5000/history (Historique)
+  • http://localhost:5000/results (Résultats)
+  • http://localhost:5000/webhooks (Webhooks)
+  • http://localhost:5000/rag_test (Test RAG)
+📡 API RAG disponible:
+  • http://localhost:5000/api/rag/status (Statut)
+  • http://localhost:5000/api/rag/search?q=requête (Recherche)
+  • http://localhost:5000/api/rag/metrics (Métriques)
+==================================================
+[15:29:53] code 404, message File not found
+[15:29:53] "GET /api/monitoring/current HTTP/1.1" 404 -
+Erreur ajout à l'index vectoriel: Error in void __cdecl faiss::IndexIVFFlat::add_core(__int64,const float *,const __int64 *,const __int64 *,void *) at D:\a\faiss-wheels\faiss-wheels\third-party\faiss\faiss\IndexIVFFlat.cpp:60: Error: 'is_trained' failed
+Erreur ajout à l'index vectoriel: Error in void __cdecl faiss::IndexIVFFlat::add_core(__int64,const float *,const __int64 *,const __int64 *,void *) at D:\a\faiss-wheels\faiss-wheels\third-party\faiss\faiss\IndexIVFFlat.cpp:60: Error: 'is_trained' failed
+Erreur ajout à l'index vectoriel: Error in void __cdecl faiss::IndexIVFFlat::add_core(__int64,const float *,const __int64 *,const __int64 *,void *) at D:\a\faiss-wheels\faiss-wheels\third-party\faiss\faiss\IndexIVFFlat.cpp:60: Error: 'is_trained' failed
+Erreur ajout à l'index vectoriel: Error in void __cdecl faiss::IndexIVFFlat::add_core(__int64,const float *,const __int64 *,const __int64 *,void *) at D:\a\faiss-wheels\faiss-wheels\third-party\faiss\faiss\IndexIVFFlat.cpp:60: Error: 'is_trained' failed
+Erreur ajout à l'index vectoriel: Error in void __cdecl faiss::IndexIVFFlat::add_core(__int64,const float *,const __int64 *,const __int64 *,void *) at D:\a\faiss-wheels\faiss-wheels\third-party\faiss\faiss\IndexIVFFlat.cpp:60: Error: 'is_trained' failed
+Erreur ajout à l'index vectoriel: Error in void __cdecl faiss::IndexIVFFlat::add_core(__int64,const float *,const __int64 *,const __int64 *,void *) at D:\a\faiss-wheels\faiss-wheels\third-party\faiss\faiss\IndexIVFFlat.cpp:60: Error: 'is_trained' failed
+Erreur ajout à l'index vectoriel: Error in void __cdecl faiss::IndexIVFFlat::add_core(__int64,const float *,const __int64 *,const __int64 *,void *) at D:\a\faiss-wheels\faiss-wheels\third-party\faiss\faiss\IndexIVFFlat.cpp:60: Error: 'is_trained' failed
+Erreur ajout à l'index vectoriel: Error in void __cdecl faiss::IndexIVFFlat::add_core(__int64,const float *,const __int64 *,const __int64 *,void *) at D:\a\faiss-wheels\faiss-wheels\third-party\faiss\faiss\IndexIVFFlat.cpp:60: Error: 'is_trained' failed
+Erreur ajout à l'index vectoriel: Error in void __cdecl faiss::IndexIVFFlat::add_core(__int64,const float *,const __int64 *,const __int64 *,void *) at D:\a\faiss-wheels\faiss-wheels\third-party\faiss\faiss\IndexIVFFlat.cpp:60: Error: 'is_trained' failed
+Erreur ajout à l'index vectoriel: Error in void __cdecl faiss::IndexIVFFlat::add_core(__int64,const float *,const __int64 *,const __int64 *,void *) at D:\a\faiss-wheels\faiss-wheels\third-party\faiss\faiss\IndexIVFFlat.cpp:60: Error: 'is_trained' failed
+Erreur ajout à l'index vectoriel: Error in void __cdecl faiss::IndexIVFFlat::add_core(__int64,const float *,const __int64 *,const __int64 *,void *) at D:\a\faiss-wheels\faiss-wheels\third-party\faiss\faiss\IndexIVFFlat.cpp:60: Error: 'is_trained' failed
+Erreur ajout à l'index vectoriel: Error in void __cdecl faiss::IndexIVFFlat::add_core(__int64,const float *,const __int64 *,const __int64 *,void *) at D:\a\faiss-wheels\faiss-wheels\third-party\faiss\faiss\IndexIVFFlat.cpp:60: Error: 'is_trained' failed
+Erreur ajout à l'index vectoriel: Error in void __cdecl faiss::IndexIVFFlat::add_core(__int64,const float *,const __int64 *,const __int64 *,void *) at D:\a\faiss-wheels\faiss-wheels\third-party\faiss\faiss\IndexIVFFlat.cpp:60: Error: 'is_trained' failed
+Erreur ajout à l'index vectoriel: Error in void __cdecl faiss::IndexIVFFlat::add_core(__int64,const float *,const __int64 *,const __int64 *,void *) at D:\a\faiss-wheels\faiss-wheels\third-party\faiss\faiss\IndexIVFFlat.cpp:60: Error: 'is_trained' failed
+Erreur ajout à l'index vectoriel: Error in void __cdecl faiss::IndexIVFFlat::add_core(__int64,const float *,const __int64 *,const __int64 *,void *) at D:\a\faiss-wheels\faiss-wheels\third-party\faiss\faiss\IndexIVFFlat.cpp:60: Error: 'is_trained' failed
+Erreur ajout à l'index vectoriel: Error in void __cdecl faiss::IndexIVFFlat::add_core(__int64,const float *,const __int64 *,const __int64 *,void *) at D:\a\faiss-wheels\faiss-wheels\third-party\faiss\faiss\IndexIVFFlat.cpp:60: Error: 'is_trained' failed
+Erreur ajout à l'index vectoriel: Error in void __cdecl faiss::IndexIVFFlat::add_core(__int64,const float *,const __int64 *,const __int64 *,void *) at D:\a\faiss-wheels\faiss-wheels\third-party\faiss\faiss\IndexIVFFlat.cpp:60: Error: 'is_trained' failed
+Erreur ajout à l'index vectoriel: Error in void __cdecl faiss::IndexIVFFlat::add_core(__int64,const float *,const __int64 *,const __int64 *,void *) at D:\a\faiss-wheels\faiss-wheels\third-party\faiss\faiss\IndexIVFFlat.cpp:60: Error: 'is_trained' failed
+Erreur ajout à l'index vectoriel: Error in void __cdecl faiss::IndexIVFFlat::add_core(__int64,const float *,const __int64 *,const __int64 *,void *) at D:\a\faiss-wheels\faiss-wheels\third-party\faiss\faiss\IndexIVFFlat.cpp:60: Error: 'is_trained' failed
+Erreur ajout à l'index vectoriel: Error in void __cdecl faiss::IndexIVFFlat::add_core(__int64,const float *,const __int64 *,const __int64 *,void *) at D:\a\faiss-wheels\faiss-wheels\third-party\faiss\faiss\IndexIVFFlat.cpp:60: Error: 'is_trained' failed
+Erreur ajout à l'index vectoriel: Error in void __cdecl faiss::IndexIVFFlat::add_core(__int64,const float *,const __int64 *,const __int64 *,void *) at D:\a\faiss-wheels\faiss-wheels\third-party\faiss\faiss\IndexIVFFlat.cpp:60: Error: 'is_trained' failed
+Erreur ajout à l'index vectoriel: Error in void __cdecl faiss::IndexIVFFlat::add_core(__int64,const float *,const __int64 *,const __int64 *,void *) at D:\a\faiss-wheels\faiss-wheels\third-party\faiss\faiss\IndexIVFFlat.cpp:60: Error: 'is_trained' failed
+✅ Service RAG initialisé dans le serveur
+[15:29:56] code 404, message File not found
+[15:29:56] "GET /api/monitoring/current HTTP/1.1" 404 -
+[15:29:56] "GET /api/system_status HTTP/1.1" 200 -
+[15:29:56] code 404, message File not found
+[15:29:56] "GET /api/monitoring/current HTTP/1.1" 404 -
+[15:29:56] "GET /api/system_status HTTP/1.1" 200 -
+[15:29:58] code 404, message File not found
+[15:29:58] "GET /api/monitoring/current HTTP/1.1" 404 -
+[15:30:00] code 404, message File not found
+[15:30:00] "GET /api/monitoring/current HTTP/1.1" 404 -
+[15:30:02] code 404, message File not found
+[15:30:02] "GET /api/monitoring/current HTTP/1.1" 404 -
+[15:30:04] code 404, message File not found
+[15:30:04] "GET /api/monitoring/current HTTP/1.1" 404 -
+[15:30:06] code 404, message File not found
+[15:30:06] "GET /api/monitoring/current HTTP/1.1" 404 -
+[15:30:08] code 404, message File not found
+[15:30:08] "GET /api/monitoring/current HTTP/1.1" 404 -
+[15:30:10] code 404, message File not found
+[15:30:10] "GET /api/monitoring/current HTTP/1.1" 404 -
+[15:30:12] code 404, message File not found
+[15:30:12] "GET /api/monitoring/current HTTP/1.1" 404 -
+[15:30:14] code 404, message File not found
+[15:30:14] "GET /api/monitoring/current HTTP/1.1" 404 -
+[15:30:16] code 404, message File not found
+[15:30:16] "GET /api/monitoring/current HTTP/1.1" 404 -
+[15:30:18] code 404, message File not found
+[15:30:18] "GET /api/monitoring/current HTTP/1.1" 404 -
+[15:30:20] code 404, message File not found
+[15:30:20] "GET /api/monitoring/current HTTP/1.1" 404 -
+[15:30:22] code 404, message File not found
+[15:30:22] "GET /api/monitoring/current HTTP/1.1" 404 -
+[15:30:24] code 404, message File not found
+[15:30:24] "GET /api/monitoring/current HTTP/1.1" 404 -
+
+🛑 Arrêt du serveur...
+Erreur sauvegarde base de connaissances améliorée: name 'open' is not defined

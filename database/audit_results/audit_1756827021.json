@@ -1,0 +1,275 @@
+{
+  "success": true,
+  "audit_results": {
+    "execution_summary": {
+      "total_duration_seconds": 0,
+      "status": "running",
+      "phases_completed": [
+        "audit",
+        "correction"
+      ],
+      "errors": [],
+      "timestamp": "2025-09-02T15:30:27.152482"
+    },
+    "audit_results": {
+      "files_analyzed": 5,
+      "security_issues": [],
+      "quality_issues": [
+        {
+          "file": "classes/AccountHelper.cls",
+          "category": "quality",
+          "type": "code_quality",
+          "severity": "low",
+          "line": 2,
+          "column": 5,
+          "description": "Méthode sans documentation JavaDoc",
+          "suggestion": "Ajouter un commentaire JavaDoc décrivant la méthode",
+          "code_snippet": "public static void updateAccounts(List<Account> accs) {",
+          "confidence": 0.7,
+          "rag_context": "Aucun contexte spécifique trouvé.",
+          "rag_recommendations": []
+        },
+        {
+          "file": "classes/SecureService.cls",
+          "category": "quality",
+          "type": "performance_issue",
+          "severity": "high",
+          "line": 5,
+          "column": 13,
+          "description": "Opération DML dans une boucle (potentiel)",
+          "suggestion": "Grouper les opérations DML et les exécuter en batch",
+          "code_snippet": "insert a;",
+          "confidence": 0.8,
+          "rag_context": "=== CONNAISSANCES APEX ===\n**Bulk Processing:**\nToujours traiter les données en lot pour éviter les limites gouverneur:\n- Utiliser des collections (List, Set, Map) pour les opérations DML\n- Éviter les DML dans les boucles\n- Optimiser les requêtes SOQL avec des WHERE clauses efficaces\n\n",
+          "rag_recommendations": [
+            "Éviter les opérations DML dans les boucles",
+            "Optimiser les requêtes SOQL avec des WHERE clauses efficaces",
+            "Utiliser des collections pour le traitement en lot"
+          ]
+        },
+        {
+          "file": "classes/SecureService.cls",
+          "category": "quality",
+          "type": "code_quality",
+          "severity": "low",
+          "line": 2,
+          "column": 5,
+          "description": "Méthode sans documentation JavaDoc",
+          "suggestion": "Ajouter un commentaire JavaDoc décrivant la méthode",
+          "code_snippet": "public void insertAcc() {",
+          "confidence": 0.7,
+          "rag_context": "Aucun contexte spécifique trouvé.",
+          "rag_recommendations": []
+        },
+        {
+          "file": "classes/CommentedClass.cls",
+          "category": "quality",
+          "type": "code_quality",
+          "severity": "low",
+          "line": 5,
+          "column": 5,
+          "description": "Méthode sans documentation JavaDoc",
+          "suggestion": "Ajouter un commentaire JavaDoc décrivant la méthode",
+          "code_snippet": "public static void logSomething() {",
+          "confidence": 0.7,
+          "rag_context": "Aucun contexte spécifique trouvé.",
+          "rag_recommendations": []
+        }
+      ],
+      "dead_code": [],
+      "test_coverage": {},
+      "execution_time_seconds": 0.00259,
+      "timestamp": "2025-09-02T15:30:27.148109",
+      "summary": {
+        "total_issues": 4,
+        "critical_issues": 0,
+        "score": 92,
+        "rag_global_context": "=== CONNAISSANCES APEX ===\n**Sharing Classes:**\nLes classes Apex doivent explicitement définir leur mode de partage:\n- 'with sharing': Respecte les règles de partage utilisateur\n- 'without sharing': Ignore les règles de partage (à utiliser avec précaution)  \n- 'inherited sharing': Hérite du contexte appelant (Apex 40.0+)\n\n**Exception Handling:**\nGestion appropriée des exceptions en Apex:\n- Capturer des exceptions spécifiques plutôt que Exception générique\n- Logger les erreurs pour le debugging\n- Implémenter une stratégie de rollback si nécessaire\n\n**Test Coverage:**\nBonnes pratiques pour les tests Apex:\n- Viser 75%+ de couverture de code\n- Créer des données de test dans @testSetup\n- Utiliser Test.startTest() et Test.stopTest()\n- Tester les cas positifs et négatifs\n- Utiliser System.runAs() pour tester différents profils\n\n",
+        "rag_enabled": true
+      }
+    },
+    "correction_results": {
+      "batch_id": "batch_correct_1756827027",
+      "timestamp": "2025-09-02T15:30:27.151171",
+      "files_processed": 3,
+      "corrections_applied": 3,
+      "results": [
+        {
+          "original_code": "public class AccountHelper {\n    public static void updateAccounts(List<Account> accs) {\n        for (Account a : accs) {\n            // Mauvaise pratique : SOQL dans la boucle\n            List<Contact> cons = [SELECT Id FROM Contact WHERE AccountId = :a.Id];\n            System.debug(cons);\n        }\n    }\n}",
+          "corrected_code": "public class AccountHelper {\n    /**\n\n     * Met à jour accounts\n\n     */\n\n    public static void updateAccounts(List<Account> accs) {\n        for (Account a : accs) {\n            // Mauvaise pratique : SOQL dans la boucle\n            List<Contact> cons = [SELECT Id FROM Contact WHERE AccountId = :a.Id];\n            System.debug(cons);\n        }\n    }\n}",
+          "corrections_applied": [
+            {
+              "issue_type": "quality",
+              "line": 2,
+              "description": "Ajout de documentation JavaDoc automatique",
+              "confidence": 0.7,
+              "applied": true
+            }
+          ],
+          "corrections_count": 1,
+          "confidence_scores": [
+            0.7
+          ],
+          "timestamp": "2025-09-02T15:30:27.151186",
+          "global_confidence": 0.7,
+          "processing_time": 0.000312,
+          "filename": "classes/AccountHelper.cls"
+        },
+        {
+          "original_code": "public class SecureService {\n    public void insertAcc() {\n        Account a = new Account(Name='Test');\n        if(Schema.sObjectType.Account.fields.Name.isCreateable()) {\n            insert a;\n        }\n    }\n}",
+          "corrected_code": "public class SecureService {\n    /**\n\n     * Méthode insertAcc\n\n     */\n\n    public void insertAcc() {\n        Account a = new Account(Name='Test');\n        if(Schema.sObjectType.Account.fields.Name.isCreateable()) {\n            insert a;\n        }\n    }\n}",
+          "corrections_applied": [
+            {
+              "issue_type": "quality",
+              "line": 2,
+              "description": "Ajout de documentation JavaDoc automatique",
+              "confidence": 0.7,
+              "applied": true
+            }
+          ],
+          "corrections_count": 1,
+          "confidence_scores": [
+            0.7
+          ],
+          "timestamp": "2025-09-02T15:30:27.151502",
+          "global_confidence": 0.7,
+          "processing_time": 0.000255,
+          "filename": "classes/SecureService.cls"
+        },
+        {
+          "original_code": "public class CommentedClass {\n    /**\n     * This class is well documented and uses best practices\n     */\n    public static void logSomething() {\n        System.debug('All good here.');\n    }\n}",
+          "corrected_code": "public class CommentedClass {\n    /**\n     * This class is well documented and uses best practices\n     */\n    /**\n\n     * Méthode logSomething\n\n     */\n\n    public static void logSomething() {\n        System.debug('All good here.');\n    }\n}",
+          "corrections_applied": [
+            {
+              "issue_type": "quality",
+              "line": 5,
+              "description": "Ajout de documentation JavaDoc automatique",
+              "confidence": 0.7,
+              "applied": true
+            }
+          ],
+          "corrections_count": 1,
+          "confidence_scores": [
+            0.7
+          ],
+          "timestamp": "2025-09-02T15:30:27.151761",
+          "global_confidence": 0.7,
+          "processing_time": 2.1e-05,
+          "filename": "classes/CommentedClass.cls"
+        }
+      ],
+      "summary": {
+        "success_rate": 1.0,
+        "avg_confidence": 0.6999999999999998,
+        "total_corrections": 3
+      },
+      "processing_time": 0.000615,
+      "batch_corrections": {
+        "quality": {
+          "batch_id": "batch_correct_1756827027",
+          "timestamp": "2025-09-02T15:30:27.151889",
+          "files_processed": 3,
+          "corrections_applied": 3,
+          "results": [
+            {
+              "original_code": "public class AccountHelper {\n    public static void updateAccounts(List<Account> accs) {\n        for (Account a : accs) {\n            // Mauvaise pratique : SOQL dans la boucle\n            List<Contact> cons = [SELECT Id FROM Contact WHERE AccountId = :a.Id];\n            System.debug(cons);\n        }\n    }\n}",
+              "corrected_code": "public class AccountHelper {\n    /**\n\n     * Met à jour accounts\n\n     */\n\n    public static void updateAccounts(List<Account> accs) {\n        for (Account a : accs) {\n            // Mauvaise pratique : SOQL dans la boucle\n            List<Contact> cons = [SELECT Id FROM Contact WHERE AccountId = :a.Id];\n            System.debug(cons);\n        }\n    }\n}",
+              "corrections_applied": [
+                {
+                  "issue_type": "quality",
+                  "line": 2,
+                  "description": "Ajout de documentation JavaDoc automatique",
+                  "confidence": 0.7,
+                  "applied": true
+                }
+              ],
+              "corrections_count": 1,
+              "confidence_scores": [
+                0.7
+              ],
+              "timestamp": "2025-09-02T15:30:27.151897",
+              "global_confidence": 0.7,
+              "processing_time": 4.1e-05,
+              "filename": "classes/AccountHelper.cls"
+            },
+            {
+              "original_code": "public class SecureService {\n    public void insertAcc() {\n        Account a = new Account(Name='Test');\n        if(Schema.sObjectType.Account.fields.Name.isCreateable()) {\n            insert a;\n        }\n    }\n}",
+              "corrected_code": "public class SecureService {\n    /**\n\n     * Méthode insertAcc\n\n     */\n\n    public void insertAcc() {\n        Account a = new Account(Name='Test');\n        if(Schema.sObjectType.Account.fields.Name.isCreateable()) {\n            insert a;\n        }\n    }\n}",
+              "corrections_applied": [
+                {
+                  "issue_type": "quality",
+                  "line": 2,
+                  "description": "Ajout de documentation JavaDoc automatique",
+                  "confidence": 0.7,
+                  "applied": true
+                }
+              ],
+              "corrections_count": 1,
+              "confidence_scores": [
+                0.7
+              ],
+              "timestamp": "2025-09-02T15:30:27.151944",
+              "global_confidence": 0.7,
+              "processing_time": 3.2e-05,
+              "filename": "classes/SecureService.cls"
+            },
+            {
+              "original_code": "public class CommentedClass {\n    /**\n     * This class is well documented and uses best practices\n     */\n    public static void logSomething() {\n        System.debug('All good here.');\n    }\n}",
+              "corrected_code": "public class CommentedClass {\n    /**\n     * This class is well documented and uses best practices\n     */\n    /**\n\n     * Méthode logSomething\n\n     */\n\n    public static void logSomething() {\n        System.debug('All good here.');\n    }\n}",
+              "corrections_applied": [
+                {
+                  "issue_type": "quality",
+                  "line": 5,
+                  "description": "Ajout de documentation JavaDoc automatique",
+                  "confidence": 0.7,
+                  "applied": true
+                }
+              ],
+              "corrections_count": 1,
+              "confidence_scores": [
+                0.7
+              ],
+              "timestamp": "2025-09-02T15:30:27.151979",
+              "global_confidence": 0.7,
+              "processing_time": 1.8e-05,
+              "filename": "classes/CommentedClass.cls"
+            }
+          ],
+          "summary": {
+            "success_rate": 1.0,
+            "avg_confidence": 0.6999999999999998,
+            "total_corrections": 3
+          },
+          "processing_time": 0.000111
+        }
+      }
+    },
+    "summary": {
+      "files_analyzed": 5,
+      "total_issues_found": 4,
+      "security_issues": 0,
+      "quality_issues": 4,
+      "corrections_applied": 3,
+      "overall_score": 86,
+      "improvement_percentage": 75.0
+    },
+    "recommendations": [
+      "CORRECTIONS: 3 correction(s) appliquée(s) automatiquement. Vérification et tests recommandés.",
+      "LOTS: Corrections par lots appliquées. Validation approfondie du code corrigé recommandée."
+    ]
+  },
+  "report_html": "\n        <!DOCTYPE html>\n        <html lang=\"fr\">\n        <head>\n            <meta charset=\"UTF-8\">\n            <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n            <title>Rapport d'Audit ApexGuru</title>\n            <style>\n                body { \n                    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; \n                    margin: 0; \n                    padding: 0; \n                    background: #f8f9fa;\n                    color: #262730;\n                    display: flex;\n                    height: 100vh;\n                }\n                \n                .sidebar {\n                    width: 300px;\n                    background: white;\n                    border-right: 1px solid #e6eaf1;\n                    padding: 2rem 0;\n                    position: fixed;\n                    height: 100vh;\n                    overflow-y: auto;\n                }\n                \n                .sidebar-header {\n                    padding: 0 2rem 2rem;\n                    border-bottom: 1px solid #e6eaf1;\n                    margin-bottom: 2rem;\n                }\n                \n                .sidebar-header h1 {\n                    font-size: 1.5rem;\n                    color: #ff6b35;\n                    margin-bottom: 0.5rem;\n                }\n                \n                .subtitle {\n                    color: #6c757d;\n                    font-size: 0.9rem;\n                }\n                \n                .sidebar-nav {\n                    padding: 0 1rem;\n                }\n                \n                .nav-item {\n                    display: block;\n                    padding: 0.75rem 1rem;\n                    color: #6c757d;\n                    text-decoration: none;\n                    border-radius: 0.5rem;\n                    margin-bottom: 0.25rem;\n                    transition: all 0.2s;\n                }\n                \n                .nav-item:hover {\n                    background: #f8f9fa;\n                    color: #ff6b35;\n                    transform: translateX(5px);\n                }\n                \n                .nav-item.active {\n                    background: #ff6b35;\n                    color: white;\n                }\n                \n                .main-content {\n                    flex: 1;\n                    margin-left: 300px;\n                    padding: 2rem;\n                    overflow-y: auto;\n                }\n                \n                .container { max-width: 1200px; margin: 0 auto; }\n                .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 12px; text-align: center; margin-bottom: 30px; }\n                .header h1 { margin: 0; font-size: 2.5em; }\n                .header p { margin: 10px 0 0 0; opacity: 0.9; }\n                .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }\n                .metric-card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-align: center; }\n                .metric-value { font-size: 2.5em; font-weight: bold; margin-bottom: 5px; }\n                .metric-label { color: #6c757d; font-size: 0.9em; }\n                .critical { color: #dc3545; }\n                .high { color: #fd7e14; }\n                .medium { color: #ffc107; }\n                .low { color: #28a745; }\n                .files-section { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }\n                .file-card { border: 1px solid #dee2e6; border-radius: 8px; margin-bottom: 20px; overflow: hidden; }\n                .file-header { background: #f8f9fa; padding: 15px; border-bottom: 1px solid #dee2e6; }\n                .file-name { font-weight: bold; color: #495057; }\n                .file-stats { color: #6c757d; font-size: 0.9em; margin-top: 5px; }\n                .issues-list { padding: 15px; }\n                .issue { margin-bottom: 15px; padding: 15px; border-radius: 8px; border-left: 4px solid; }\n                .issue.critical { background: #f8d7da; border-color: #dc3545; }\n                .issue.high { background: #ffeaa7; border-color: #fd7e14; }\n                .issue.medium { background: #fff3cd; border-color: #ffc107; }\n                .issue.low { background: #d1ecf1; border-color: #28a745; }\n                .issue-header { font-weight: bold; margin-bottom: 5px; }\n                .issue-description { margin-bottom: 10px; }\n                .issue-code { background: #f8f9fa; padding: 10px; border-radius: 4px; font-family: monospace; font-size: 0.9em; }\n                .no-issues { text-align: center; color: #28a745; padding: 20px; }\n            </style>\n        </head>\n        <body>\n            <div class=\"sidebar\">\n                <div class=\"sidebar-header\">\n                    <h1>🧠 ApexGuru</h1>\n                    <p class=\"subtitle\">Audit de Code Apex avec IA</p>\n                </div>\n                <nav class=\"sidebar-nav\">\n                    <a href=\"/\" class=\"nav-item\">🏠 Accueil</a>\n                    <a href=\"/upload\" class=\"nav-item\">📤 Upload & Audit</a>\n                    <a href=\"/monitoring\" class=\"nav-item\">📊 Monitoring</a>\n                    <a href=\"/history\" class=\"nav-item active\">📋 Historique</a>\n                    <a href=\"/rag_test\" class=\"nav-item\">🧪 Test RAG</a>\n                    <a href=\"/rag_metrics\" class=\"nav-item\">📈 Métriques RAG</a>\n                    <a href=\"/custom_rules\" class=\"nav-item\">⚙️ Règles Perso</a>\n                    <a href=\"/config\" class=\"nav-item\">🔧 Configuration</a>\n                </nav>\n            </div>\n            \n            <div class=\"main-content\">\n                <div class=\"container\">\n                <div class=\"header\">\n                    <h1>🛡️ Rapport d'Audit ApexGuru</h1>\n                    <p>Généré le 02/09/2025 à 15:30:27</p>\n                </div>\n                \n                <div class=\"summary\">\n                    <div class=\"metric-card\">\n                        <div class=\"metric-value\">5</div>\n                        <div class=\"metric-label\">Fichiers Apex analysés</div>\n                    </div>\n                    <div class=\"metric-card\">\n                        <div class=\"metric-value\">4</div>\n                        <div class=\"metric-label\">Total des problèmes</div>\n                    </div>\n                    <div class=\"metric-card\">\n                        <div class=\"metric-value critical\">0</div>\n                        <div class=\"metric-label\">Problèmes critiques</div>\n                    </div>\n                    <div class=\"metric-card\">\n                        <div class=\"metric-value high\">1</div>\n                        <div class=\"metric-label\">Problèmes élevés</div>\n                    </div>\n                    <div class=\"metric-card\">\n                        <div class=\"metric-value medium\">0</div>\n                        <div class=\"metric-label\">Problèmes moyens</div>\n                    </div>\n                    <div class=\"metric-card\">\n                        <div class=\"metric-value low\">3</div>\n                        <div class=\"metric-label\">Problèmes mineurs</div>\n                    </div>\n                </div>\n                \n                <div class=\"files-section\">\n                    <h2>📁 Détail par fichier</h2>\n        \n                    <div class=\"file-card\">\n                        <div class=\"file-header\">\n                            <div class=\"file-name\">📄 AccountHelper.cls</div>\n                            <div class=\"file-stats\">\n                                Fichier: classes/AccountHelper.cls | \n                                Problèmes: 1\n                            </div>\n                        </div>\n                <div class=\"issues-list\">\n                            <div class=\"issue low\">\n                                <div class=\"issue-header\">\n                                    <span class=\"severity\">LOW</span>\n                                    <span class=\"category\" style=\"background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-left: 10px;\">quality</span>\n                                    - Ligne 2\n                                </div>\n                                <div class=\"issue-description\">Méthode sans documentation JavaDoc</div>\n                                <div class=\"issue-code\">public static void updateAccounts(List<Account> accs) {</div>\n                                <div style=\"margin-top: 10px; color: #495057;\"><strong>Suggestion:</strong> Ajouter un commentaire JavaDoc décrivant la méthode</div>\n                            </div>\n                        </div></div>\n                    <div class=\"file-card\">\n                        <div class=\"file-header\">\n                            <div class=\"file-name\">📄 SecureService.cls</div>\n                            <div class=\"file-stats\">\n                                Fichier: classes/SecureService.cls | \n                                Problèmes: 2\n                            </div>\n                        </div>\n                <div class=\"issues-list\">\n                            <div class=\"issue high\">\n                                <div class=\"issue-header\">\n                                    <span class=\"severity\">HIGH</span>\n                                    <span class=\"category\" style=\"background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-left: 10px;\">quality</span>\n                                    - Ligne 5\n                                </div>\n                                <div class=\"issue-description\">Opération DML dans une boucle (potentiel)</div>\n                                <div class=\"issue-code\">insert a;</div>\n                                <div style=\"margin-top: 10px; color: #495057;\"><strong>Suggestion:</strong> Grouper les opérations DML et les exécuter en batch</div>\n                            </div>\n                        \n                            <div class=\"issue low\">\n                                <div class=\"issue-header\">\n                                    <span class=\"severity\">LOW</span>\n                                    <span class=\"category\" style=\"background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-left: 10px;\">quality</span>\n                                    - Ligne 2\n                                </div>\n                                <div class=\"issue-description\">Méthode sans documentation JavaDoc</div>\n                                <div class=\"issue-code\">public void insertAcc() {</div>\n                                <div style=\"margin-top: 10px; color: #495057;\"><strong>Suggestion:</strong> Ajouter un commentaire JavaDoc décrivant la méthode</div>\n                            </div>\n                        </div></div>\n                    <div class=\"file-card\">\n                        <div class=\"file-header\">\n                            <div class=\"file-name\">📄 CommentedClass.cls</div>\n                            <div class=\"file-stats\">\n                                Fichier: classes/CommentedClass.cls | \n                                Problèmes: 1\n                            </div>\n                        </div>\n                <div class=\"issues-list\">\n                            <div class=\"issue low\">\n                                <div class=\"issue-header\">\n                                    <span class=\"severity\">LOW</span>\n                                    <span class=\"category\" style=\"background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-left: 10px;\">quality</span>\n                                    - Ligne 5\n                                </div>\n                                <div class=\"issue-description\">Méthode sans documentation JavaDoc</div>\n                                <div class=\"issue-code\">public static void logSomething() {</div>\n                                <div style=\"margin-top: 10px; color: #495057;\"><strong>Suggestion:</strong> Ajouter un commentaire JavaDoc décrivant la méthode</div>\n                            </div>\n                        </div></div>\n                </div>\n                </div>\n            </div>\n        </body>\n        </html>\n        ",
+  "files_analyzed": 5,
+  "total_files": 5,
+  "duration": 0,
+  "zip_filename": "apex_test_project_mixed.zip",
+  "audit_date": "2025-09-02T15:30:27.152578",
+  "validation_info": {
+    "is_valid": true,
+    "errors": [],
+    "warnings": [],
+    "file_count": 5,
+    "apex_file_count": 5,
+    "total_size": 1076
+  }
+}

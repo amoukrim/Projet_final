@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuration de l'Audit - ApexGuru</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1>ApexGuru</h1>
+                    <p>Configuration des options d'audit</p>
+                </div>
+                <a href="/" class="btn btn-outline">
+                    🏠 Accueil
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert {{ 'error' if category == 'error' else category }} fade-in">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Configuration de l'Audit</h2>
+                    <p class="card-description">
+                        Projet: {{ project.filename }} ({{ project.apex_files_count }} fichiers Apex)
+                    </p>
+                </div>
+                <div class="card-body">
+                    <form id="audit-form" method="POST" action="{{ url_for('start_audit') }}">
+                        <input type="hidden" name="project_id" value="{{ project.project_id }}">
+                        
+                        <div class="options-grid">
+                            <div class="option-group">
+                                <h3>Analyse du Code</h3>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="detect_dead_code" checked>
+                                    <span class="checkmark"></span>
+                                    Détecter le code mort
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="check_test_coverage" checked>
+                                    <span class="checkmark"></span>
+                                    Analyser la couverture de tests
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="security_analysis" checked>
+                                    <span class="checkmark"></span>
+                                    Analyse de sécurité
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="code_quality" checked>
+                                    <span class="checkmark"></span>
+                                    Qualité du code
+                                </label>
+                            </div>
+                            
+                            <div class="option-group">
+                                <h3>Améliorations</h3>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="generate_corrections" checked>
+                                    <span class="checkmark"></span>
+                                    Générer des corrections
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="add_comments">
+                                    <span class="checkmark"></span>
+                                    Ajouter des commentaires
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="generate_documentation">
+                                    <span class="checkmark"></span>
+                                    Générer la documentation
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="generate_tests">
+                                    <span class="checkmark"></span>
+                                    Générer des tests
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <span class="loading-spinner hidden"></span>
+                                Démarrer l'Audit
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

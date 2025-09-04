@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexGuru - Audit de Code Apex avec IA</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1>ApexGuru</h1>
+                    <p>Système d'audit de code Apex avec intelligence artificielle locale</p>
+                    <div id="system-status" class="status-badge info mt-2">
+                        Vérification du système...
+                    </div>
+                </div>
+                <div class="header-nav">
+                    <a href="/monitoring" class="btn btn-outline mr-2">
+                        📊 Monitoring
+                    </a>
+                    <a href="/history" class="btn btn-outline mr-2">
+                        📋 Historique
+                    </a>
+                    <a href="/webhooks" class="btn btn-outline">
+                        🔗 Webhooks
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert {{ 'error' if category == 'error' else category }} fade-in">
+                            {% if category == 'success' %}✅{% elif category == 'error' %}❌{% elif category == 'warning' %}⚠️{% else %}ℹ️{% endif %}
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Upload de Code Apex</h2>
+                    <p class="card-description">
+                        Sélectionnez un fichier ZIP contenant votre code Apex (.cls, .trigger) pour démarrer l'audit automatisé.
+                    </p>
+                </div>
+                <div class="card-body">
+                    <form id="upload-form" method="POST" action="/upload" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <div id="drop-zone" class="form-file">
+                                <div class="file-icon" id="file-icon">📁</div>
+                                <div class="file-text">
+                                    <strong>Glissez-déposez votre fichier ZIP ici</strong><br>
+                                    <span class="text-sm text-muted">ou cliquez pour sélectionner</span>
+                                </div>
+                                <input type="file" id="file-input" name="file" accept=".zip" class="file-input" required>
+                                <div id="file-info" class="mt-3 hidden">
+                                    <div class="text-sm text-muted">
+                                        <span id="file-name"></span> - <span id="file-size"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary btn-lg btn-upload" disabled>
+                                <span class="loading-spinner hidden"></span>
+                                Sélectionner un fichier
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Informations sur les fonctionnalités -->
+            <div class="results-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🔍 Analyse Complète</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="text-sm text-secondary" style="list-style-type: none; padding: 0;">
+                            <li class="mb-2">✓ Détection du code mort</li>
+                            <li class="mb-2">✓ Analyse de sécurité</li>
+                            <li class="mb-2">✓ Vérification des bonnes pratiques</li>
+                            <li class="mb-2">✓ Évaluation de la qualité du code</li>
+                            <li class="mb-2">✓ Analyse de la couverture de tests</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🛠️ Corrections Automatiques</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="text-sm text-secondary" style="list-style-type: none; padding: 0;">
+                            <li class="mb-2">✓ Corrections de sécurité</li>
+                            <li class="mb-2">✓ Refactoring intelligent</li>
+                            <li class="mb-2">✓ Optimisations de performance</li>
+                            <li class="mb-2">✓ Application des design patterns</li>
+                            <li class="mb-2">✓ Amélioration de la lisibilité</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📚 Documentation</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="text-sm text-secondary" style="list-style-type: none; padding: 0;">
+                            <li class="mb-2">✓ Génération automatique</li>
+                            <li class="mb-2">✓ Commentaires intelligents</li>
+                            <li class="mb-2">✓ Documentation API</li>
+                            <li class="mb-2">✓ Exemples d'utilisation</li>
+                            <li class="mb-2">✓ Notes sur les bonnes pratiques</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🧪 Tests Unitaires</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="text-sm text-secondary" style="list-style-type: none; padding: 0;">
+                            <li class="mb-2">✓ Génération automatique</li>
+                            <li class="mb-2">✓ Couverture optimisée</li>
+                            <li class="mb-2">✓ Tests positifs et négatifs</li>
+                            <li class="mb-2">✓ Test Data Factory</li>
+                            <li class="mb-2">✓ Scénarios en lot</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spécifications techniques -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">🔧 Spécifications Techniques</h3>
+                    <p class="card-description">
+                        ApexGuru utilise une architecture multi-agents avec des modèles IA locaux optimisés pour vos contraintes hardware.
+                    </p>
+                </div>
+                <div class="card-body">
+                    <div class="results-grid">
+                        <div class="metric-card info">
+                            <div class="metric-value">🤖</div>
+                            <div class="metric-label">Multi-Agents</div>
+                            <div class="metric-description">
+                                Architecture intelligente avec spécialisation par domaine
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card success">
+                            <div class="metric-value">🏠</div>
+                            <div class="metric-label">IA Locale</div>
+                            <div class="metric-description">
+                                Qwen2.5-Coder + Llama3.2 optimisés pour votre hardware
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card warning">
+                            <div class="metric-value">⚡</div>
+                            <div class="metric-label">RAG Optimisé</div>
+                            <div class="metric-description">
+                                Base de connaissances Apex avec métriques de qualité
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card error">
+                            <div class="metric-value">🎯</div>
+                            <div class="metric-label">PMD Augmenté</div>
+                            <div class="metric-description">
+                                Analyse statique enrichie par l'intelligence artificielle
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">📋 Instructions d'utilisation</h3>
+                </div>
+                <div class="card-body">
+                    <div class="text-secondary">
+                        <ol style="padding-left: 1.5rem;">
+                            <li class="mb-3">
+                                <strong>Préparation :</strong> Créez un fichier ZIP contenant vos classes Apex (.cls) et triggers (.trigger)
+                            </li>
+                            <li class="mb-3">
+                                <strong>Upload :</strong> Glissez-déposez ou sélectionnez votre fichier ZIP (max 100MB)
+                            </li>
+                            <li class="mb-3">
+                                <strong>Configuration :</strong> Choisissez les options d'audit selon vos besoins
+                            </li>
+                            <li class="mb-3">
+                                <strong>Analyse :</strong> Laissez ApexGuru analyser votre code avec ses agents IA
+                            </li>
+                            <li class="mb-3">
+                                <strong>Résultats :</strong> Consultez le rapport détaillé et téléchargez les corrections
+                            </li>
+                        </ol>
+                        
+                        <div class="alert info mt-4">
+                            <strong>💡 Conseil :</strong> Pour de meilleurs résultats, assurez-vous que votre code compile et respecte la structure standard des projets Salesforce.
+                        </div>
+                        
+                        <!-- Lien vers les téléchargements -->
+                        <div class="text-center mt-4">
+                            <a href="/download" class="btn btn-outline btn-lg">
+                                📥 Accéder aux Téléchargements et Ressources
+                            </a>
+                        </div>
+                        
+                        <!-- Test de la barre de progression (temporaire) -->
+                        <div class="text-center mt-4">
+                            <button onclick="showProgressDemo()" class="btn btn-secondary">
+                                🎬 Aperçu de la Barre de Progression
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer style="background: var(--bg-dark); color: var(--text-muted); padding: 2rem 0; text-align: center; margin-top: 3rem;">
+        <div class="container">
+            <p>ApexGuru - Système d'audit de code Apex avec IA locale</p>
+            <p class="text-sm mt-1">Optimisé pour vos contraintes hardware - Traitement 100% local</p>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+    
+    <script>
+        // Configuration spécifique à la page d'accueil
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animation d'apparition des cartes
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+
+            // Mise à jour de l'affichage du fichier sélectionné
+            const fileInput = document.getElementById('file-input');
+            const fileInfo = document.getElementById('file-info');
+            const submitButton = document.querySelector('.btn-upload');
+            
+            if (fileInput) {
+                fileInput.addEventListener('change', function() {
+                    if (this.files && this.files[0]) {
+                        const file = this.files[0];
+                        
+                        // Afficher les informations du fichier
+                        fileInfo.classList.remove('hidden');
+                        document.getElementById('file-name').textContent = file.name;
+                        document.getElementById('file-size').textContent = (file.size / 1024 / 1024).toFixed(2) + ' MB';
+                        
+                        // Activer le bouton
+                        if (submitButton) {
+                            submitButton.disabled = false;
+                            submitButton.textContent = 'Analyser le fichier';
+                        }
+                    }
+                });
+            }
+
+            // Vérification périodique du statut système
+            setInterval(() => {
+                if (typeof ApexGuru !== 'undefined' && ApexGuru.checkSystemStatus) {
+                    ApexGuru.checkSystemStatus();
+                }
+            }, 30000); // Toutes les 30 secondes
+        });
+        
+        // Fonction de démonstration de la barre de progression
+        function showProgressDemo() {
+            if (typeof ApexGuru !== 'undefined') {
+                ApexGuru.showProgressContainer('Démonstration de la barre de progression...');
+                
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += 10;
+                    ApexGuru.updateProgress(progress, `Progression de la démonstration... ${progress}%`);
+                    
+                    if (progress >= 100) {
+                        clearInterval(interval);
+                        setTimeout(() => {
+                            ApexGuru.hideProgressContainer();
+                        }, 2000);
+                    }
+                }, 300);
+            }
+        }
+    </script>
+</body>
+</html>

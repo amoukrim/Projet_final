@@ -1,0 +1,160 @@
+{
+  "available": true,
+  "status": {
+    "dependencies": {
+      "numpy": true,
+      "sentence_transformers": true,
+      "faiss": true,
+      "sklearn": true
+    },
+    "full_rag_available": true,
+    "fallback_mode": false,
+    "recommended_actions": [
+      "Toutes les dépendances sont disponibles - RAG complet activé"
+    ],
+    "config_used": "full"
+  },
+  "metrics": {
+    "integration_metrics": {
+      "initialization_time": 3.684769,
+      "service_type": "enhanced",
+      "knowledge_base_loaded": true,
+      "documents_added": 5,
+      "searches_performed": 0,
+      "context_generations": 0,
+      "last_activity": null
+    },
+    "initialization_status": {
+      "is_initialized": true,
+      "service_type": "enhanced",
+      "initialization_error": null
+    },
+    "rag_service_metrics": {
+      "basic_metrics": {
+        "total_documents": 15,
+        "total_chunks": 22,
+        "searches_performed": 0,
+        "cache_hits": 0,
+        "cache_hit_rate_percent": 0,
+        "avg_search_time_ms": 0,
+        "last_updated": "2025-08-27T14:32:58.027069"
+      },
+      "performance_metrics": {
+        "vector_searches": 0,
+        "keyword_searches": 0,
+        "vector_vs_keyword_ratio_percent": 0,
+        "embedding_available": true,
+        "vector_index_size": 0,
+        "embedding_cache_size": 22,
+        "search_cache_size": 0
+      },
+      "content_metrics": {
+        "documents_by_category": {
+          "security_patterns": 3,
+          "performance_optimization": 3,
+          "testing_best_practices": 4,
+          "error_handling_patterns": 3,
+          "integration_patterns": 3,
+          "security": 1,
+          "performance": 1,
+          "testing": 1,
+          "error_handling": 1,
+          "integration": 2
+        },
+        "documents_by_type": {
+          "apex_knowledge": 16,
+          "best_practices": 1,
+          "optimization": 1,
+          "patterns": 4
+        },
+        "knowledge_base_categories": 5,
+        "total_document_access_count": 0,
+        "avg_access_per_document": 0
+      },
+      "system_info": {
+        "numpy_available": true,
+        "sentence_transformers_available": true,
+        "faiss_available": true,
+        "full_rag_available": true,
+        "embedding_dimension": 384,
+        "chunk_size": 1200,
+        "chunk_overlap": 300,
+        "top_k": 8,
+        "similarity_threshold": 0.65
+      }
+    },
+    "apex_specific_metrics": {
+      "code_analysis_metrics": {
+        "total_analyses_enhanced": 0,
+        "total_context_generations": 0,
+        "context_generation_success_rate": 0,
+        "avg_context_generation_time_ms": 0,
+        "failed_generations": 0
+      },
+      "issue_type_distribution": {
+        "soql_injection_contexts": 0,
+        "sharing_violation_contexts": 0,
+        "performance_issue_contexts": 0,
+        "test_coverage_contexts": 0
+      },
+      "recommendation_metrics": {
+        "total_recommendations": 0,
+        "recommendations_by_severity": {
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "recommendations_by_category": {},
+        "recommendation_efficiency_percent": 0,
+        "avg_recommendations_per_issue": 0,
+        "applied_vs_ignored": {
+          "applied": 0,
+          "ignored": 0
+        }
+      },
+      "apex_patterns": {
+        "total_patterns_detected": 0,
+        "best_practices_suggested": 0,
+        "top_detected_patterns": [],
+        "high_confidence_matches": 0
+      },
+      "usage_analytics": {
+        "peak_usage_hours": [],
+        "total_peak_recordings": 0
+      }
+    },
+    "quality_metrics": {
+      "overall_quality_score": 0,
+      "recommendation_precision": {
+        "high_severity_ratio": 0,
+        "application_rate": 0
+      },
+      "context_generation_reliability": {
+        "success_rate": 0,
+        "avg_generation_time": 0
+      },
+      "pattern_detection_effectiveness": {
+        "patterns_per_analysis": 0,
+        "best_practices_coverage": 0
+      }
+    },
+    "business_impact_metrics": {
+      "code_quality_impact": {
+        "total_issues_addressed": 0,
+        "critical_issues_prevented": 0,
+        "recommendations_applied": 0,
+        "best_practices_promoted": 0
+      },
+      "productivity_metrics": {
+        "avg_context_generation_time_ms": 0,
+        "recommendations_per_analysis": 0,
+        "automated_guidance_provided": 0
+      },
+      "learning_and_improvement": {
+        "pattern_recognition_growth": 0,
+        "knowledge_base_effectiveness": 0
+      }
+    }
+  },
+  "service_type": "enhanced"
+}

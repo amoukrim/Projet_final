@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "last_updated": "2025-08-27",
+  "description": "Base de connaissances complète ApexGuru pour l'audit et l'analyse de code Salesforce Apex",
+  
+  "security_patterns": {
+    "soql_injection_prevention": {
+      "content": "Prévention des injections SOQL en Apex:\n\n1. ÉCHAPPEMENT DES DONNÉES:\n- String.escapeSingleQuotes() pour échapper les apostrophes\n- Éviter la concaténation directe: 'SELECT Id FROM Account WHERE Name = \\'' + userInput + '\\''\n- Utiliser des variables bind: 'SELECT Id FROM Account WHERE Name = :accountName'\n\n2. VALIDATION D'ENTRÉE:\n- Valider format et longueur des entrées\n- Whitelist des caractères autorisés\n- Rejeter les entrées contenant SQL keywords\n\n3. REQUÊTES DYNAMIQUES SÉCURISÉES:\n```apex\nString query = 'SELECT Id, Name FROM Account';\nif (String.isNotBlank(filter)) {\n    query += ' WHERE Name = :filter';\n}\nList<Account> accounts = Database.query(query);\n```",
+      "severity": "critical",
+      "tags": ["soql", "injection", "security", "validation"]
+    },
+    
+    "sharing_violations": {
+      "content": "Gestion du partage et contrôle d'accès:\n\n1. MODES DE PARTAGE:\n- 'with sharing': Respecte les règles utilisateur (défaut recommandé)\n- 'without sharing': Accès système complet (utiliser avec précaution)\n- 'inherited sharing': Hérite du contexte appelant (Apex 40.0+)\n\n2. CONTRÔLES CRUD:\n```apex\nif (Schema.sObjectType.Account.isAccessible()) {\n    List<Account> accounts = [SELECT Id, Name FROM Account];\n}\n```\n\n3. SÉCURITÉ AU NIVEAU CHAMP:\n```apex\nif (Schema.sObjectType.Account.fields.Revenue.isAccessible()) {\n    // Accéder au champ Revenue\n}\n// Ou utiliser Security.stripInaccessible()\nSObject[] cleanRecords = Security.stripInaccessible(\n    AccessType.READABLE, accounts\n).getRecords();\n```",
+      "severity": "high",
+      "tags": ["sharing", "crud", "field-level-security", "access-control"]
+    },
+    
+    "platform_events_security": {
+      "content": "Sécurité des Platform Events:\n\n1. CONTRÔLES D'ACCÈS:\n- Vérifier les permissions de publication\n- Implémenter la validation côté subscriber\n- Chiffrer les données sensibles dans le payload\n\n2. GESTION DES ERREURS:\n```apex\ntry {\n    EventBus.publish(events);\n} catch (EventBus.PublishException e) {\n    for (EventBus.PublishResult result : e.getPublishResults()) {\n        if (!result.isSuccess()) {\n            System.debug('Error: ' + result.getErrors());\n        }\n    }\n}\n```",
+      "severity": "medium",
+      "tags": ["platform-events", "security", "encryption", "validation"]
+    }
+  },
+  
+  "performance_optimization": {
+    "bulk_processing": {
+      "content": "Optimisation du traitement en lot:\n\n1. COLLECTIONS ET MAPS:\n```apex\n// Inefficace - O(n²)\nfor (Opportunity opp : opportunities) {\n    Account acc = [SELECT Id FROM Account WHERE Id = :opp.AccountId];\n}\n\n// Efficace - O(n)\nSet<Id> accountIds = new Set<Id>();\nfor (Opportunity opp : opportunities) {\n    accountIds.add(opp.AccountId);\n}\nMap<Id, Account> accountMap = new Map<Id, Account>(\n    [SELECT Id, Name FROM Account WHERE Id IN :accountIds]\n);\n```\n\n2. DML EN LOT:\n- Jamais de DML dans les boucles\n- Grouper les opérations par type\n- Utiliser Database.update() avec allOrNone=false pour traitement partiel",
+      "severity": "high",
+      "tags": ["bulk", "collections", "dml", "performance"]
+    },
+    
+    "soql_optimization": {
+      "content": "Optimisation des requêtes SOQL:\n\n1. INDEX ET FILTRES:\n- Utiliser des champs indexés dans WHERE\n- Combiner filtres pour réduire le dataset\n- Éviter les fonctions dans WHERE (LIKE '%text%')\n\n2. SÉLECTION CHAMPS:\n```apex\n// Éviter SELECT *\nList<Account> accounts = [SELECT Id, Name, Industry FROM Account WHERE Industry = 'Technology'];\n\n// Utiliser LIMIT pour contrôler le volume\nList<Account> topAccounts = [SELECT Id, Name FROM Account ORDER BY CreatedDate DESC LIMIT 100];\n```\n\n3. PAGINATION:\n```apex\nInteger pageSize = 200;\nInteger offset = pageNumber * pageSize;\nList<Account> accounts = [SELECT Id, Name FROM Account ORDER BY Name LIMIT :pageSize OFFSET :offset];\n```",
+      "severity": "high",
+      "tags": ["soql", "index", "pagination", "limits"]
+    },
+    
+    "governor_limits": {
+      "content": "Gestion des limites gouverneur:\n\n1. LIMITES PRINCIPALES:\n- DML: 150 statements par transaction\n- SOQL: 100 queries par transaction\n- Heap: 6MB (sync), 12MB (async)\n- CPU: 10s (sync), 60s (async)\n\n2. MONITORING:\n```apex\nSystem.debug('DML Used: ' + Limits.getDmlStatements() + '/' + Limits.getLimitDmlStatements());\nSystem.debug('SOQL Used: ' + Limits.getQueries() + '/' + Limits.getLimitQueries());\nSystem.debug('Heap Used: ' + Limits.getHeapSize() + '/' + Limits.getLimitHeapSize());\n```\n\n3. STRATÉGIES D'OPTIMISATION:\n- Utiliser @future pour opérations lourdes\n- Batcher les opérations avec Queueable\n- Implémenter le retry logic pour les timeouts",
+      "severity": "critical",
+      "tags": ["limits", "monitoring", "async", "optimization"]
+    }
+  },
+  
+  "testing_best_practices": {
+    "test_data_patterns": {
+      "content": "Patterns de données de test robustes:\n\n1. TEST DATA FACTORY:\n```apex\n@isTest\npublic class TestDataFactory {\n    public static List<Account> createAccounts(Integer count) {\n        List<Account> accounts = new List<Account>();\n        for (Integer i = 0; i < count; i++) {\n            accounts.add(new Account(\n                Name = 'Test Account ' + i,\n                Industry = 'Technology'\n            ));\n        }\n        return accounts;\n    }\n}\n```\n\n2. DONNÉES RÉALISTES:\n- Relations cohérentes entre objets\n- Valeurs respectant les règles métier\n- Variations pour couvrir les cas edge\n\n3. ISOLATION DES TESTS:\n- @testSetup pour données communes\n- Cleanup automatique après tests\n- Éviter les dépendances entre tests",
+      "severity": "high",
+      "tags": ["test-data", "factory", "isolation", "relationships"]
+    },
+    
+    "coverage_strategies": {
+      "content": "Stratégies de couverture de test:\n\n1. COUVERTURE QUANTITATIVE:\n- Minimum 75% requis pour déploiement\n- Viser 90%+ pour qualité optimale\n- Mesurer la couverture par classe et méthode\n\n2. COUVERTURE QUALITATIVE:\n```apex\n@isTest\nstatic void testPositiveCase() {\n    // Test du cas nominal\n    Test.startTest();\n    AccountService.processAccounts(accounts);\n    Test.stopTest();\n    \n    // Assertions multiples\n    System.assertEquals(5, [SELECT COUNT() FROM Opportunity]);\n    System.assert([SELECT Id FROM Account WHERE Status__c = 'Processed'].size() > 0);\n}\n\n@isTest\nstatic void testNegativeCase() {\n    // Test des cas d'erreur\n    try {\n        AccountService.processAccounts(null);\n        System.assert(false, 'Exception expected');\n    } catch (ArgumentNullException e) {\n        System.assert(true);\n    }\n}\n```",
+      "severity": "high",
+      "tags": ["coverage", "assertions", "negative-testing", "quality"]
+    },
+    
+    "mock_frameworks": {
+      "content": "Frameworks de mock pour les tests:\n\n1. SYSTEM.STUBAPI (Apex Mocks):\n```apex\n@isTest\nstatic void testWithMock() {\n    // Créer un mock\n    ExternalService mockService = (ExternalService) Test.createStub(\n        ExternalService.class, new MockExternalService()\n    );\n    \n    // Utiliser le mock\n    String result = mockService.callExternalAPI();\n    System.assertEquals('mocked response', result);\n}\n```\n\n2. HTTP CALLOUT MOCKS:\n```apex\n@isTest\nglobal class MockHttpResponse implements HttpCalloutMock {\n    global HttpResponse respond(HttpRequest req) {\n        HttpResponse res = new HttpResponse();\n        res.setStatusCode(200);\n        res.setBody('{\"status\":\"success\"}');\n        return res;\n    }\n}\n```",
+      "severity": "medium",
+      "tags": ["mock", "stubapi", "callouts", "integration-testing"]
+    },
+    
+    "async_testing": {
+      "content": "Test des opérations asynchrones:\n\n1. FUTURE METHODS:\n```apex\n@isTest\nstatic void testFutureMethod() {\n    Test.startTest();\n    MyService.processAsync(accountIds);\n    Test.stopTest(); // Force l'exécution des @future\n    \n    // Vérifier les résultats\n    List<Account> updatedAccounts = [SELECT Status__c FROM Account WHERE Id IN :accountIds];\n    for (Account acc : updatedAccounts) {\n        System.assertEquals('Processed', acc.Status__c);\n    }\n}\n```\n\n2. QUEUEABLE JOBS:\n```apex\n@isTest\nstatic void testQueueableJob() {\n    Test.startTest();\n    Id jobId = System.enqueueJob(new AccountProcessor(accounts));\n    Test.stopTest();\n    \n    System.assertNotEquals(null, jobId);\n}\n```",
+      "severity": "medium",
+      "tags": ["async", "future", "queueable", "batch"]
+    }
+  },
+  
+  "error_handling_patterns": {
+    "exception_management": {
+      "content": "Gestion robuste des exceptions:\n\n1. EXCEPTIONS SPÉCIFIQUES:\n```apex\ntry {\n    insert accounts;\n} catch (DMLException e) {\n    for (Integer i = 0; i < e.getNumDml(); i++) {\n        System.debug('Error on record ' + i + ': ' + e.getDmlMessage(i));\n    }\n} catch (System.LimitException e) {\n    System.debug('Governor limit exceeded: ' + e.getMessage());\n}\n```\n\n2. EXCEPTIONS CUSTOM:\n```apex\npublic class BusinessLogicException extends Exception {\n    public String errorCode {get; set;}\n    public String userMessage {get; set;}\n    \n    public BusinessLogicException(String code, String message) {\n        this.errorCode = code;\n        this.userMessage = message;\n        this(message);\n    }\n}\n```",
+      "severity": "high",
+      "tags": ["exception", "dml", "custom", "error-codes"]
+    },
+    
+    "logging_strategies": {
+      "content": "Stratégies de logging et debugging:\n\n1. NIVEAUX DE LOG:\n```apex\npublic class Logger {\n    public enum LogLevel { DEBUG, INFO, WARN, ERROR }\n    \n    public static void log(LogLevel level, String message, Exception e) {\n        String logEntry = level + ': ' + message;\n        if (e != null) {\n            logEntry += ' - Exception: ' + e.getMessage() + '\\n' + e.getStackTraceString();\n        }\n        System.debug(LoggingLevel.ERROR, logEntry);\n        // Optionnel: Sauvegarder en base ou envoyer à un service externe\n    }\n}\n```\n\n2. CONTEXTE MÉTIER:\n- Logger les paramètres d'entrée\n- Inclure les IDs des enregistrements traités\n- Horodater et identifier l'utilisateur\n- Tracer les étapes critiques",
+      "severity": "medium",
+      "tags": ["logging", "debugging", "monitoring", "context"]
+    },
+    
+    "retry_mechanisms": {
+      "content": "Mécanismes de retry et résilience:\n\n1. RETRY AVEC BACKOFF:\n```apex\npublic class RetryHelper {\n    public static final Integer MAX_RETRIES = 3;\n    \n    public static Object retryOperation(RetryableOperation operation) {\n        Integer attempt = 0;\n        while (attempt < MAX_RETRIES) {\n            try {\n                return operation.execute();\n            } catch (Exception e) {\n                attempt++;\n                if (attempt >= MAX_RETRIES) {\n                    throw e;\n                }\n                // Exponential backoff: 2^attempt seconds\n                Integer delayMs = (Integer)Math.pow(2, attempt) * 1000;\n                // En Apex, pas de Thread.sleep, utiliser des techniques alternatives\n            }\n        }\n        return null;\n    }\n}\n```\n\n2. CIRCUIT BREAKER:\n- Surveiller les taux d'échec\n- Ouvrir le circuit après X échecs consécutifs\n- Implémenter un timeout de récupération",
+      "severity": "medium",
+      "tags": ["retry", "circuit-breaker", "resilience", "backoff"]
+    }
+  },
+  
+  "integration_patterns": {
+    "rest_callouts": {
+      "content": "Patterns pour les callouts REST:\n\n1. CALLOUTS SÉCURISÉS:\n```apex\npublic class RestClient {\n    private static final Integer TIMEOUT_MS = 30000;\n    \n    public static ApiResponse callEndpoint(String endpoint, Object payload) {\n        HttpRequest req = new HttpRequest();\n        req.setEndpoint('callout:External_Service' + endpoint);\n        req.setMethod('POST');\n        req.setHeader('Content-Type', 'application/json');\n        req.setTimeout(TIMEOUT_MS);\n        req.setBody(JSON.serialize(payload));\n        \n        Http http = new Http();\n        HttpResponse response = http.send(req);\n        \n        return processResponse(response);\n    }\n    \n    private static ApiResponse processResponse(HttpResponse response) {\n        if (response.getStatusCode() >= 200 && response.getStatusCode() < 300) {\n            return (ApiResponse) JSON.deserialize(response.getBody(), ApiResponse.class);\n        } else {\n            throw new CalloutException('HTTP ' + response.getStatusCode() + ': ' + response.getStatus());\n        }\n    }\n}\n```\n\n2. AUTHENTIFICATION:\n- Utiliser Named Credentials pour OAuth/JWT\n- Gérer le refresh des tokens automatiquement\n- Stocker les secrets dans Custom Settings protégées",
+      "severity": "high",
+      "tags": ["rest", "callouts", "authentication", "named-credentials"]
+    },
+    
+    "soap_integration": {
+      "content": "Intégration SOAP avec Salesforce:\n\n1. GÉNÉRATION DE STUBS:\n- Utiliser wsdl2apex pour générer les classes\n- Valider les types de données complexes\n- Gérer les namespaces XML\n\n2. GESTION DES SESSIONS:\n```apex\npublic class SoapClient {\n    private ExternalWebService.ServiceSoap service;\n    \n    public SoapClient() {\n        this.service = new ExternalWebService.ServiceSoap();\n        this.service.timeout_x = 60000; // 60 secondes\n    }\n    \n    public Result callService(Request request) {\n        try {\n            return service.processRequest(request);\n        } catch (System.CalloutException e) {\n            Logger.log(Logger.LogLevel.ERROR, 'SOAP callout failed', e);\n            throw e;\n        }\n    }\n}\n```",
+      "severity": "medium",
+      "tags": ["soap", "wsdl", "xml", "namespaces"]
+    },
+    
+    "platform_events": {
+      "content": "Architecture avec Platform Events:\n\n1. PUBLICATION D'ÉVÉNEMENTS:\n```apex\npublic class EventPublisher {\n    public static void publishAccountUpdate(List<Account> accounts) {\n        List<Account_Update__e> events = new List<Account_Update__e>();\n        \n        for (Account acc : accounts) {\n            events.add(new Account_Update__e(\n                Account_Id__c = acc.Id,\n                Update_Type__c = 'Status_Change',\n                Payload__c = JSON.serialize(acc)\n            ));\n        }\n        \n        List<Database.SaveResult> results = EventBus.publish(events);\n        for (Database.SaveResult result : results) {\n            if (!result.isSuccess()) {\n                for (Database.Error error : result.getErrors()) {\n                    System.debug('Event publish error: ' + error.getMessage());\n                }\n            }\n        }\n    }\n}\n```\n\n2. ABONNEMENT AUX ÉVÉNEMENTS:\n```apex\npublic class AccountEventHandler {\n    public static void handleAccountUpdates(List<Account_Update__e> events) {\n        List<Task> tasksToCreate = new List<Task>();\n        \n        for (Account_Update__e event : events) {\n            tasksToCreate.add(new Task(\n                Subject = 'Process account update',\n                WhatId = event.Account_Id__c,\n                Description = event.Payload__c\n            ));\n        }\n        \n        if (!tasksToCreate.isEmpty()) {\n            insert tasksToCreate;\n        }\n    }\n}\n```",
+      "severity": "medium",
+      "tags": ["platform-events", "pub-sub", "decoupling", "async"]
+    }
+  },
+  
+  "code_quality_metrics": {
+    "complexity_analysis": {
+      "content": "Analyse de la complexité du code:\n\n1. COMPLEXITÉ CYCLOMATIQUE:\n- Mesurer le nombre de chemins d'exécution\n- Viser < 10 par méthode (idéalement < 5)\n- Refactoriser les méthodes complexes\n\n2. MÉTRIQUES DE LISIBILITÉ:\n- Longueur des méthodes (< 20 lignes)\n- Profondeur d'imbrication (< 4 niveaux)\n- Nombre de paramètres (< 5)\n\n3. PATTERNS DE REFACTORING:\n```apex\n// Avant - Complexité élevée\npublic void processRecord(SObject record) {\n    if (record instanceof Account) {\n        if (((Account)record).Type == 'Customer') {\n            if (((Account)record).AnnualRevenue > 1000000) {\n                // Logique complexe...\n            }\n        }\n    }\n}\n\n// Après - Méthodes spécialisées\npublic void processRecord(SObject record) {\n    if (isHighValueCustomer(record)) {\n        processHighValueCustomer((Account)record);\n    }\n}\n\nprivate Boolean isHighValueCustomer(SObject record) {\n    return record instanceof Account && \n           ((Account)record).Type == 'Customer' && \n           ((Account)record).AnnualRevenue > 1000000;\n}\n```",
+      "severity": "medium",
+      "tags": ["complexity", "refactoring", "readability", "maintainability"]
+    },
+    
+    "dependency_management": {
+      "content": "Gestion des dépendances et couplage:\n\n1. INJECTION DE DÉPENDANCES:\n```apex\npublic class AccountService {\n    private IEmailService emailService;\n    private ILoggingService loggingService;\n    \n    public AccountService(IEmailService emailSvc, ILoggingService logSvc) {\n        this.emailService = emailSvc;\n        this.loggingService = logSvc;\n    }\n    \n    public void processAccounts(List<Account> accounts) {\n        for (Account acc : accounts) {\n            try {\n                // Traitement...\n                emailService.sendNotification(acc.OwnerId, 'Account processed');\n            } catch (Exception e) {\n                loggingService.logError('Account processing failed', e);\n            }\n        }\n    }\n}\n```\n\n2. FACTORY PATTERN:\n```apex\npublic class ServiceFactory {\n    public static IEmailService getEmailService() {\n        return Test.isRunningTest() ? \n            new MockEmailService() : \n            new EmailService();\n    }\n}\n```",
+      "severity": "medium",
+      "tags": ["dependency-injection", "factory", "coupling", "testability"]
+    }
+  },
+  
+  "apex_specific_patterns": {
+    "trigger_patterns": {
+      "content": "Patterns avancés pour les triggers:\n\n1. TRIGGER HANDLER PATTERN:\n```apex\n// Trigger\ntrigger AccountTrigger on Account (before insert, before update, after insert, after update) {\n    new AccountTriggerHandler().run();\n}\n\n// Handler\npublic class AccountTriggerHandler extends TriggerHandler {\n    private Map<Id, Account> newAccountMap;\n    private List<Account> newAccounts;\n    private Map<Id, Account> oldAccountMap;\n    private List<Account> oldAccounts;\n    \n    public AccountTriggerHandler() {\n        this.newAccountMap = (Map<Id, Account>) Trigger.newMap;\n        this.newAccounts = (List<Account>) Trigger.new;\n        this.oldAccountMap = (Map<Id, Account>) Trigger.oldMap;\n        this.oldAccounts = (List<Account>) Trigger.old;\n    }\n    \n    public override void beforeInsert() {\n        AccountService.validateAccounts(newAccounts);\n        AccountService.setDefaults(newAccounts);\n    }\n    \n    public override void afterUpdate() {\n        AccountService.handleStatusChanges(\n            getChangedRecords(Account.Status__c)\n        );\n    }\n}\n```\n\n2. ÉVITER LA RÉCURSION:\n```apex\npublic class TriggerHelper {\n    private static Set<String> executedTriggers = new Set<String>();\n    \n    public static Boolean hasExecuted(String triggerName) {\n        return executedTriggers.contains(triggerName);\n    }\n    \n    public static void setExecuted(String triggerName) {\n        executedTriggers.add(triggerName);\n    }\n}\n```",
+      "severity": "high",
+      "tags": ["triggers", "handler-pattern", "recursion", "separation-of-concerns"]
+    },
+    
+    "batch_processing": {
+      "content": "Traitement par lots avec Batch Apex:\n\n1. IMPLÉMENTATION BATCH:\n```apex\npublic class AccountCleanupBatch implements Database.Batchable<SObject>, Database.Stateful {\n    private Integer recordsProcessed = 0;\n    private List<String> errors = new List<String>();\n    \n    public Database.QueryLocator start(Database.BatchableContext bc) {\n        return Database.getQueryLocator(\n            'SELECT Id, Name, LastActivityDate FROM Account WHERE LastActivityDate < LAST_N_DAYS:365'\n        );\n    }\n    \n    public void execute(Database.BatchableContext bc, List<Account> scope) {\n        List<Account> accountsToUpdate = new List<Account>();\n        \n        for (Account acc : scope) {\n            acc.Status__c = 'Inactive';\n            accountsToUpdate.add(acc);\n        }\n        \n        Database.SaveResult[] results = Database.update(accountsToUpdate, false);\n        \n        for (Database.SaveResult result : results) {\n            if (result.isSuccess()) {\n                recordsProcessed++;\n            } else {\n                errors.add('Error updating account: ' + result.getErrors());\n            }\n        }\n    }\n    \n    public void finish(Database.BatchableContext bc) {\n        // Envoyer rapport de traitement\n        EmailService.sendBatchReport(recordsProcessed, errors);\n    }\n}\n```\n\n2. GESTION D'ERREURS BATCH:\n- Utiliser Database.Stateful pour maintenir l'état\n- Implémenter allOrNone=false pour traitement partiel\n- Logger les erreurs pour investigation",
+      "severity": "high",
+      "tags": ["batch", "bulk-processing", "error-handling", "monitoring"]
+    }
+  }
+}

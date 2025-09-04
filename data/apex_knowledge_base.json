@@ -1,0 +1,47 @@
+{
+  "apex_security_best_practices": {
+    "content": "Guide complet de sécurité Apex Salesforce:\n\n1. PRÉVENTION INJECTION SOQL:\n- Toujours utiliser String.escapeSingleQuotes() pour les entrées utilisateur\n- Éviter la concaténation directe dans les requêtes SOQL\n- Exemple sécurisé: String query = 'SELECT Id FROM Account WHERE Name = :accountName';\n\n2. GESTION DU PARTAGE:\n- Utiliser 'with sharing' par défaut pour respecter les règles utilisateur\n- 'without sharing' uniquement pour les opérations système critiques\n- 'inherited sharing' pour hériter du contexte appelant (Apex 40.0+)\n\n3. SÉCURITÉ AU NIVEAU CHAMP:\n- Vérifier: Schema.sObjectType.Account.fields.Name.isAccessible()\n- Utiliser Security.stripInaccessible() pour nettoyer automatiquement\n- Implémenter des contrôles CRUD appropriés",
+    "metadata": {
+      "category": "security",
+      "priority": "high",
+      "type": "best_practices",
+      "tags": ["soql", "sharing", "security", "field-level-security"]
+    }
+  },
+  "apex_performance_optimization": {
+    "content": "Optimisation des performances Apex:\n\n1. TRAITEMENT EN LOT:\n- Toujours traiter en collections (List, Set, Map)\n- JAMAIS de DML dans les boucles\n- Utiliser des Maps pour lookups O(1)\n- Exemple: Map<Id, Account> accountMap = new Map<Id, Account>(accounts);\n\n2. OPTIMISATION SOQL:\n- Utiliser des index avec WHERE clauses\n- Limiter les champs dans SELECT\n- Utiliser LIMIT pour contrôler le volume\n- Pagination avec OFFSET pour gros volumes\n\n3. LIMITES GOUVERNEUR:\n- DML: 150 statements par transaction\n- SOQL: 100 queries par transaction\n- Heap: 6MB (synchrone), 12MB (asynchrone)\n- CPU: 10s (synchrone), 60s (asynchrone)",
+    "metadata": {
+      "category": "performance",
+      "priority": "high",
+      "type": "optimization",
+      "tags": ["bulk", "soql", "limits", "performance"]
+    }
+  },
+  "apex_testing_patterns": {
+    "content": "Patterns de test Apex avancés:\n\n1. COUVERTURE ET QUALITÉ:\n- Viser 90%+ de couverture (minimum 75%)\n- Utiliser @testSetup pour données communes\n- Test.startTest() et Test.stopTest() pour limites\n- System.runAs() pour différents profils\n\n2. DONNÉES DE TEST:\n- TestDataFactory pour centraliser la création\n- Données réalistes avec relations cohérentes\n- Éviter les hard-coded IDs\n\n3. TESTS NÉGATIFS:\n- Tester les exceptions avec try-catch\n- Valider les cas d'erreur\n- Tester les limites gouverneur\n\nExemple:\n@isTest\nprivate class AccountServiceTest {\n    @testSetup\n    static void setup() {\n        List<Account> accounts = TestDataFactory.createAccounts(10);\n        insert accounts;\n    }\n}",
+    "metadata": {
+      "category": "testing",
+      "priority": "high",
+      "type": "patterns",
+      "tags": ["test", "coverage", "data-factory", "negative-testing"]
+    }
+  },
+  "apex_error_handling": {
+    "content": "Gestion robuste des erreurs en Apex:\n\n1. EXCEPTIONS SPÉCIFIQUES:\n- Capturer DMLException, QueryException, etc.\n- Éviter Exception générique\n- Créer des exceptions custom pour les cas métier\n\n2. LOGGING ET DEBUGGING:\n- Logger les erreurs avec contexte\n- Utiliser System.debug() avec niveaux appropriés\n- Implémenter une stratégie de rollback\n\n3. OPÉRATIONS PARTIELLES:\n- Database.update(records, false) pour allOrNone=false\n- Traiter Database.SaveResult[] pour erreurs partielles\n- Implémenter retry logic pour les callouts\n\nExemple:\ntry {\n    Database.SaveResult[] results = Database.update(accounts, false);\n    for (Database.SaveResult result : results) {\n        if (!result.isSuccess()) {\n            System.debug('Error: ' + result.getErrors());\n        }\n    }\n} catch (DMLException e) {\n    System.debug('DML Error: ' + e.getMessage());\n}",
+    "metadata": {
+      "category": "error_handling",
+      "priority": "medium",
+      "type": "patterns",
+      "tags": ["exception", "logging", "dml", "debugging"]
+    }
+  },
+  "apex_integration_patterns": {
+    "content": "Patterns d'intégration Apex avec services externes:\n\n1. CALLOUTS SÉCURISÉS:\n- Utiliser Named Credentials pour l'authentification\n- Implémenter timeout approprié (max 120s)\n- Gérer les codes de statut HTTP\n\n2. CIRCUIT BREAKER:\n- Implémenter retry logic avec exponential backoff\n- Gérer les erreurs 5xx vs 4xx différemment\n- Logger tous les callouts pour monitoring\n\n3. MOCK SERVICES POUR TESTS:\n- Implémenter HttpCalloutMock\n- Tester les success et error cases\n- Valider la sérialisation JSON\n\nExemple:\npublic class ExternalServiceClient {\n    private static final Integer TIMEOUT_MS = 30000;\n    \n    public static ApiResponse callService(ApiRequest request) {\n        HttpRequest req = new HttpRequest();\n        req.setEndpoint('callout:External_Service/api/v1/data');\n        req.setMethod('POST');\n        req.setTimeout(TIMEOUT_MS);\n        req.setBody(JSON.serialize(request));\n        \n        Http http = new Http();\n        HttpResponse response = http.send(req);\n        \n        if (response.getStatusCode() == 200) {\n            return (ApiResponse) JSON.deserialize(response.getBody(), ApiResponse.class);\n        } else {\n            throw new CalloutException('HTTP ' + response.getStatusCode());\n        }\n    }\n}",
+    "metadata": {
+      "category": "integration",
+      "priority": "medium",
+      "type": "patterns",
+      "tags": ["callout", "http", "mock", "authentication"]
+    }
+  }
+}

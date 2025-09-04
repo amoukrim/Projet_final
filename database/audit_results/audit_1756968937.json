@@ -1,0 +1,361 @@
+{
+  "success": true,
+  "audit_results": {
+    "execution_summary": {
+      "total_duration_seconds": 0,
+      "status": "running",
+      "phases_completed": [
+        "audit",
+        "correction"
+      ],
+      "errors": [],
+      "timestamp": "2025-09-04T08:55:48.241645"
+    },
+    "audit_results": {
+      "files_analyzed": 10,
+      "security_issues": [],
+      "quality_issues": [
+        {
+          "file": "classes\\ContactTriggerHandler.cls",
+          "category": "quality",
+          "type": "code_quality",
+          "severity": "low",
+          "line": 2,
+          "column": 5,
+          "description": "Méthode sans documentation JavaDoc",
+          "suggestion": "Ajouter un commentaire JavaDoc décrivant la méthode",
+          "code_snippet": "public static void beforeInsert(List<Contact> records){",
+          "confidence": 0.7,
+          "rag_context": "Aucun contexte spécifique trouvé.",
+          "rag_recommendations": []
+        },
+        {
+          "file": "classes\\ContactTriggerHandler.cls",
+          "category": "quality",
+          "type": "code_quality",
+          "severity": "low",
+          "line": 10,
+          "column": 5,
+          "description": "Méthode sans documentation JavaDoc",
+          "suggestion": "Ajouter un commentaire JavaDoc décrivant la méthode",
+          "code_snippet": "public static void afterUpdate(List<Contact> newList, Map<Id, Contact> oldMap){",
+          "confidence": 0.7,
+          "rag_context": "Aucun contexte spécifique trouvé.",
+          "rag_recommendations": []
+        },
+        {
+          "file": "classes\\DangerousDmlInLoop.cls",
+          "category": "quality",
+          "type": "performance_issue",
+          "severity": "high",
+          "line": 6,
+          "column": 13,
+          "description": "Opération DML dans une boucle (potentiel)",
+          "suggestion": "Grouper les opérations DML et les exécuter en batch",
+          "code_snippet": "insert n; // DML in loop + no sharing",
+          "confidence": 0.8,
+          "rag_context": "=== CONNAISSANCES APEX ===\n**Bulk Processing:**\nToujours traiter les données en lot pour éviter les limites gouverneur:\n- Utiliser des collections (List, Set, Map) pour les opérations DML\n- Éviter les DML dans les boucles\n- Optimiser les requêtes SOQL avec des WHERE clauses efficaces\n\n",
+          "rag_recommendations": [
+            "Éviter les opérations DML dans les boucles",
+            "Optimiser les requêtes SOQL avec des WHERE clauses efficaces",
+            "Utiliser des collections pour le traitement en lot"
+          ]
+        },
+        {
+          "file": "classes\\DangerousDmlInLoop.cls",
+          "category": "quality",
+          "type": "code_quality",
+          "severity": "low",
+          "line": 3,
+          "column": 5,
+          "description": "Méthode sans documentation JavaDoc",
+          "suggestion": "Ajouter un commentaire JavaDoc décrivant la méthode",
+          "code_snippet": "public static void attachNotes(List<Id> accountIds){",
+          "confidence": 0.7,
+          "rag_context": "Aucun contexte spécifique trouvé.",
+          "rag_recommendations": []
+        },
+        {
+          "file": "classes\\InsecureService.cls",
+          "category": "quality",
+          "type": "performance_issue",
+          "severity": "high",
+          "line": 6,
+          "column": 13,
+          "description": "Opération DML dans une boucle (potentiel)",
+          "suggestion": "Grouper les opérations DML et les exécuter en batch",
+          "code_snippet": "insert a; // no isCreateable check",
+          "confidence": 0.8,
+          "rag_context": "=== CONNAISSANCES APEX ===\n**Bulk Processing:**\nToujours traiter les données en lot pour éviter les limites gouverneur:\n- Utiliser des collections (List, Set, Map) pour les opérations DML\n- Éviter les DML dans les boucles\n- Optimiser les requêtes SOQL avec des WHERE clauses efficaces\n\n",
+          "rag_recommendations": [
+            "Éviter les opérations DML dans les boucles",
+            "Optimiser les requêtes SOQL avec des WHERE clauses efficaces",
+            "Utiliser des collections pour le traitement en lot"
+          ]
+        },
+        {
+          "file": "classes\\InsecureService.cls",
+          "category": "quality",
+          "type": "code_quality",
+          "severity": "low",
+          "line": 3,
+          "column": 5,
+          "description": "Méthode sans documentation JavaDoc",
+          "suggestion": "Ajouter un commentaire JavaDoc décrivant la méthode",
+          "code_snippet": "public static void createAccounts(List<String> names){",
+          "confidence": 0.7,
+          "rag_context": "Aucun contexte spécifique trouvé.",
+          "rag_recommendations": []
+        },
+        {
+          "file": "classes\\PostUpdateJob.cls",
+          "category": "quality",
+          "type": "code_quality",
+          "severity": "low",
+          "line": 4,
+          "column": 5,
+          "description": "Méthode sans documentation JavaDoc",
+          "suggestion": "Ajouter un commentaire JavaDoc décrivant la méthode",
+          "code_snippet": "public void execute(QueueableContext qc){",
+          "confidence": 0.7,
+          "rag_context": "Aucun contexte spécifique trouvé.",
+          "rag_recommendations": []
+        },
+        {
+          "file": "classes\\SecureServiceGood.cls",
+          "category": "quality",
+          "type": "performance_issue",
+          "severity": "high",
+          "line": 14,
+          "column": 9,
+          "description": "Opération DML dans une boucle (potentiel)",
+          "suggestion": "Grouper les opérations DML et les exécuter en batch",
+          "code_snippet": "upsert filtered;",
+          "confidence": 0.8,
+          "rag_context": "=== CONNAISSANCES APEX ===\n**Bulk Processing:**\nToujours traiter les données en lot pour éviter les limites gouverneur:\n- Utiliser des collections (List, Set, Map) pour les opérations DML\n- Éviter les DML dans les boucles\n- Optimiser les requêtes SOQL avec des WHERE clauses efficaces\n\n",
+          "rag_recommendations": [
+            "Éviter les opérations DML dans les boucles",
+            "Optimiser les requêtes SOQL avec des WHERE clauses efficaces",
+            "Utiliser des collections pour le traitement en lot"
+          ]
+        },
+        {
+          "file": "classes\\SecureServiceGood.cls",
+          "category": "quality",
+          "type": "code_quality",
+          "severity": "low",
+          "line": 3,
+          "column": 5,
+          "description": "Méthode sans documentation JavaDoc",
+          "suggestion": "Ajouter un commentaire JavaDoc décrivant la méthode",
+          "code_snippet": "public static void upsertContacts(List<Contact> consInput){",
+          "confidence": 0.7,
+          "rag_context": "Aucun contexte spécifique trouvé.",
+          "rag_recommendations": []
+        }
+      ],
+      "dead_code": [],
+      "test_coverage": {},
+      "execution_time_seconds": 1.646618,
+      "timestamp": "2025-09-04T08:55:46.568345",
+      "summary": {
+        "total_issues": 9,
+        "critical_issues": 0,
+        "score": 82,
+        "rag_global_context": "=== CONNAISSANCES APEX ===\n**Sharing Classes:**\nLes classes Apex doivent explicitement définir leur mode de partage:\n- 'with sharing': Respecte les règles de partage utilisateur\n- 'without sharing': Ignore les règles de partage (à utiliser avec précaution)  \n- 'inherited sharing': Hérite du contexte appelant (Apex 40.0+)\n\n**Exception Handling:**\nGestion appropriée des exceptions en Apex:\n- Capturer des exceptions spécifiques plutôt que Exception générique\n- Logger les erreurs pour le debugging\n- Implémenter une stratégie de rollback si nécessaire\n\n**Test Coverage:**\nBonnes pratiques pour les tests Apex:\n- Viser 75%+ de couverture de code\n- Créer des données de test dans @testSetup\n- Utiliser Test.startTest() et Test.stopTest()\n- Tester les cas positifs et négatifs\n- Utiliser System.runAs() pour tester différents profils\n\n",
+        "rag_enabled": true
+      }
+    },
+    "correction_results": {
+      "batch_id": "batch_correct_1756968948",
+      "timestamp": "2025-09-04T08:55:48.224693",
+      "files_processed": 5,
+      "corrections_applied": 3,
+      "results": [
+        {
+          "original_code": "public with sharing class ContactTriggerHandler {\n    public static void beforeInsert(List<Contact> records){\n        // Defensive checks, no DML here\n        for(Contact c : records){\n            if(String.isBlank(c.LastName)){\n                c.LastName = 'Default';\n            }\n        }\n    }\n    public static void afterUpdate(List<Contact> newList, Map<Id, Contact> oldMap){\n        // Example: enqueue async job instead of DML\n        System.enqueueJob(new PostUpdateJob(newList));\n    }\n}\n",
+          "corrected_code": "public with sharing class ContactTriggerHandler {\n    /**\n\n     * Méthode beforeInsert\n\n     */\n\n    /**\n\n\n     * Méthode beforeInsert\n\n\n     */\n\n\n    public static void beforeInsert(List<Contact> records){\n        // Defensive checks, no DML here\n        for(Contact c : records){\n            if(String.isBlank(c.LastName)){\n                c.LastName = 'Default';\n            }\n        }\n    }\n    /**\n\n     * Méthode afterUpdate\n\n     */\n\n    /**\n\n\n     * Méthode afterUpdate\n\n\n     */\n\n\n    public static void afterUpdate(List<Contact> newList, Map<Id, Contact> oldMap){\n        // Example: enqueue async job instead of DML\n        System.enqueueJob(new PostUpdateJob(newList));\n    }\n}\n",
+          "corrections_applied": [
+            {
+              "issue_type": "quality",
+              "line": 2,
+              "description": "Ajout de documentation JavaDoc automatique",
+              "confidence": 0.7,
+              "applied": true
+            },
+            {
+              "issue_type": "quality",
+              "line": 10,
+              "description": "Ajout de documentation JavaDoc automatique",
+              "confidence": 0.7,
+              "applied": true
+            }
+          ],
+          "corrections_count": 2,
+          "confidence_scores": [
+            0.7,
+            0.7
+          ],
+          "timestamp": "2025-09-04T08:55:48.224693",
+          "global_confidence": 0.7,
+          "processing_time": 0.008154,
+          "filename": "classes\\ContactTriggerHandler.cls"
+        },
+        {
+          "original_code": "public class DangerousDmlInLoop {\n    // No sharing + DML in loop\n    public static void attachNotes(List<Id> accountIds){\n        for(Id accId : accountIds){\n            Note n = new Note(Title='Bad', ParentId=accId);\n            insert n; // DML in loop + no sharing\n        }\n    }\n}\n",
+          "corrected_code": "public class DangerousDmlInLoop {\n    // No sharing + DML in loop\n    public static void attachNotes(List<Id> accountIds){\n        for(Id accId : accountIds){\n            Note n = new Note(Title='Bad', ParentId=accId);\n            insert n; // DML in loop + no sharing\n        }\n    }\n}\n",
+          "corrections_applied": [],
+          "corrections_count": 0,
+          "confidence_scores": [],
+          "timestamp": "2025-09-04T08:55:48.232847",
+          "global_confidence": 0.0,
+          "processing_time": 0.0,
+          "filename": "classes\\DangerousDmlInLoop.cls"
+        },
+        {
+          "original_code": "public class InsecureService {\n    // No sharing + no CRUD/FLS check + direct DML\n    public static void createAccounts(List<String> names){\n        for(String n : names){\n            Account a = new Account(Name = n);\n            insert a; // no isCreateable check\n        }\n    }\n    public static List<Account> unsafeQuery(String userFilter){\n        // possible SOQL injection via string concat\n        String q = 'SELECT Id, Name FROM Account WHERE Name LIKE \\'' + userFilter + '%\\'';\n        return Database.query(q);\n    }\n}\n",
+          "corrected_code": "public class InsecureService {\n    // No sharing + no CRUD/FLS check + direct DML\n    public static void createAccounts(List<String> names){\n        for(String n : names){\n            Account a = new Account(Name = n);\n            insert a; // no isCreateable check\n        }\n    }\n    public static List<Account> unsafeQuery(String userFilter){\n        // possible SOQL injection via string concat\n        String q = 'SELECT Id, Name FROM Account WHERE Name LIKE \\'' + userFilter + '%\\'';\n        return Database.query(q);\n    }\n}\n",
+          "corrections_applied": [],
+          "corrections_count": 0,
+          "confidence_scores": [],
+          "timestamp": "2025-09-04T08:55:48.232847",
+          "global_confidence": 0.0,
+          "processing_time": 0.0,
+          "filename": "classes\\InsecureService.cls"
+        },
+        {
+          "original_code": "public with sharing class PostUpdateJob implements Queueable {\n    private List<Contact> ctx;\n    public PostUpdateJob(List<Contact> ctx){ this.ctx = ctx; }\n    public void execute(QueueableContext qc){\n        // No DML; just log for demo\n        System.debug('Processed ' + ctx.size() + ' contacts');\n    }\n}\n",
+          "corrected_code": "public with sharing class PostUpdateJob implements Queueable {\n    private List<Contact> ctx;\n    public PostUpdateJob(List<Contact> ctx){ this.ctx = ctx; }\n    /**\n\n     * Méthode execute\n\n     */\n\n    public void execute(QueueableContext qc){\n        // No DML; just log for demo\n        System.debug('Processed ' + ctx.size() + ' contacts');\n    }\n}\n",
+          "corrections_applied": [
+            {
+              "issue_type": "quality",
+              "line": 4,
+              "description": "Ajout de documentation JavaDoc automatique",
+              "confidence": 0.7,
+              "applied": true
+            }
+          ],
+          "corrections_count": 1,
+          "confidence_scores": [
+            0.7
+          ],
+          "timestamp": "2025-09-04T08:55:48.232847",
+          "global_confidence": 0.7,
+          "processing_time": 0.0,
+          "filename": "classes\\PostUpdateJob.cls"
+        },
+        {
+          "original_code": "public with sharing class SecureServiceGood {\n    // Proper CRUD/FLS checks + stripInaccessible\n    public static void upsertContacts(List<Contact> consInput){\n        // Field-level security check for write\n        if(!Schema.sObjectType.Contact.fields.LastName.isUpdateable()){\n            throw new SecurityException('No FLS update access on LastName');\n        }\n        // Use Security.stripInaccessible to protect DML\n        SObjectAccessDecision dec = Security.stripInaccessible(\n            AccessType.CREATABLE,\n            consInput\n        );\n        List<Contact> filtered = (List<Contact>)dec.getRecords();\n        upsert filtered;\n    }\n\n    public static List<Account> safeQuery(String namePrefix){\n        // Use bind variable instead of string concat\n        return [SELECT Id, Name FROM Account WHERE Name LIKE :namePrefix + '%'];\n    }\n}\n",
+          "corrected_code": "public with sharing class SecureServiceGood {\n    // Proper CRUD/FLS checks + stripInaccessible\n    public static void upsertContacts(List<Contact> consInput){\n        // Field-level security check for write\n        if(!Schema.sObjectType.Contact.fields.LastName.isUpdateable()){\n            throw new SecurityException('No FLS update access on LastName');\n        }\n        // Use Security.stripInaccessible to protect DML\n        SObjectAccessDecision dec = Security.stripInaccessible(\n            AccessType.CREATABLE,\n            consInput\n        );\n        List<Contact> filtered = (List<Contact>)dec.getRecords();\n        upsert filtered;\n    }\n\n    public static List<Account> safeQuery(String namePrefix){\n        // Use bind variable instead of string concat\n        return [SELECT Id, Name FROM Account WHERE Name LIKE :namePrefix + '%'];\n    }\n}\n",
+          "corrections_applied": [],
+          "corrections_count": 0,
+          "confidence_scores": [],
+          "timestamp": "2025-09-04T08:55:48.232847",
+          "global_confidence": 0.0,
+          "processing_time": 0.0,
+          "filename": "classes\\SecureServiceGood.cls"
+        }
+      ],
+      "summary": {
+        "success_rate": 0.4,
+        "avg_confidence": 0.7,
+        "total_corrections": 3
+      },
+      "processing_time": 0.008154,
+      "batch_corrections": {
+        "quality": {
+          "batch_id": "batch_correct_1756968948",
+          "timestamp": "2025-09-04T08:55:48.232847",
+          "files_processed": 2,
+          "corrections_applied": 3,
+          "results": [
+            {
+              "original_code": "public with sharing class ContactTriggerHandler {\n    public static void beforeInsert(List<Contact> records){\n        // Defensive checks, no DML here\n        for(Contact c : records){\n            if(String.isBlank(c.LastName)){\n                c.LastName = 'Default';\n            }\n        }\n    }\n    public static void afterUpdate(List<Contact> newList, Map<Id, Contact> oldMap){\n        // Example: enqueue async job instead of DML\n        System.enqueueJob(new PostUpdateJob(newList));\n    }\n}\n",
+              "corrected_code": "public with sharing class ContactTriggerHandler {\n    /**\n\n     * Méthode beforeInsert\n\n     */\n\n    /**\n\n\n     * Méthode beforeInsert\n\n\n     */\n\n\n    public static void beforeInsert(List<Contact> records){\n        // Defensive checks, no DML here\n        for(Contact c : records){\n            if(String.isBlank(c.LastName)){\n                c.LastName = 'Default';\n            }\n        }\n    }\n    /**\n\n     * Méthode afterUpdate\n\n     */\n\n    /**\n\n\n     * Méthode afterUpdate\n\n\n     */\n\n\n    public static void afterUpdate(List<Contact> newList, Map<Id, Contact> oldMap){\n        // Example: enqueue async job instead of DML\n        System.enqueueJob(new PostUpdateJob(newList));\n    }\n}\n",
+              "corrections_applied": [
+                {
+                  "issue_type": "quality",
+                  "line": 2,
+                  "description": "Ajout de documentation JavaDoc automatique",
+                  "confidence": 0.7,
+                  "applied": true
+                },
+                {
+                  "issue_type": "quality",
+                  "line": 10,
+                  "description": "Ajout de documentation JavaDoc automatique",
+                  "confidence": 0.7,
+                  "applied": true
+                }
+              ],
+              "corrections_count": 2,
+              "confidence_scores": [
+                0.7,
+                0.7
+              ],
+              "timestamp": "2025-09-04T08:55:48.232847",
+              "global_confidence": 0.7,
+              "processing_time": 0.007776,
+              "filename": "classes\\ContactTriggerHandler.cls"
+            },
+            {
+              "original_code": "public with sharing class PostUpdateJob implements Queueable {\n    private List<Contact> ctx;\n    public PostUpdateJob(List<Contact> ctx){ this.ctx = ctx; }\n    public void execute(QueueableContext qc){\n        // No DML; just log for demo\n        System.debug('Processed ' + ctx.size() + ' contacts');\n    }\n}\n",
+              "corrected_code": "public with sharing class PostUpdateJob implements Queueable {\n    private List<Contact> ctx;\n    public PostUpdateJob(List<Contact> ctx){ this.ctx = ctx; }\n    /**\n\n     * Méthode execute\n\n     */\n\n    public void execute(QueueableContext qc){\n        // No DML; just log for demo\n        System.debug('Processed ' + ctx.size() + ' contacts');\n    }\n}\n",
+              "corrections_applied": [
+                {
+                  "issue_type": "quality",
+                  "line": 4,
+                  "description": "Ajout de documentation JavaDoc automatique",
+                  "confidence": 0.7,
+                  "applied": true
+                }
+              ],
+              "corrections_count": 1,
+              "confidence_scores": [
+                0.7
+              ],
+              "timestamp": "2025-09-04T08:55:48.240623",
+              "global_confidence": 0.7,
+              "processing_time": 0.001022,
+              "filename": "classes\\PostUpdateJob.cls"
+            }
+          ],
+          "summary": {
+            "success_rate": 1.0,
+            "avg_confidence": 0.7,
+            "total_corrections": 3
+          },
+          "processing_time": 0.008798
+        }
+      }
+    },
+    "summary": {
+      "files_analyzed": 10,
+      "total_issues_found": 9,
+      "security_issues": 0,
+      "quality_issues": 9,
+      "corrections_applied": 3,
+      "overall_score": 61,
+      "improvement_percentage": 33.33333333333333
+    },
+    "recommendations": [
+      "QUALITÉ: 9 problèmes de qualité détectés. Refactorisation recommandée pour améliorer la maintenabilité.",
+      "CORRECTIONS: 3 correction(s) appliquée(s) automatiquement. Vérification et tests recommandés.",
+      "LOTS: Corrections par lots appliquées. Validation approfondie du code corrigé recommandée."
+    ]
+  },
+  "report_html": "\n        <!DOCTYPE html>\n        <html lang=\"fr\">\n        <head>\n            <meta charset=\"UTF-8\">\n            <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n            <title>Rapport d'Audit ApexGuru</title>\n            <style>\n                body { \n                    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; \n                    margin: 0; \n                    padding: 0; \n                    background: #f8f9fa;\n                    color: #262730;\n                    display: flex;\n                    height: 100vh;\n                }\n                \n                .sidebar {\n                    width: 300px;\n                    background: white;\n                    border-right: 1px solid #e6eaf1;\n                    padding: 2rem 0;\n                    position: fixed;\n                    height: 100vh;\n                    overflow-y: auto;\n                }\n                \n                .sidebar-header {\n                    padding: 0 2rem 2rem;\n                    border-bottom: 1px solid #e6eaf1;\n                    margin-bottom: 2rem;\n                }\n                \n                .sidebar-header h1 {\n                    font-size: 1.5rem;\n                    color: #ff6b35;\n                    margin-bottom: 0.5rem;\n                }\n                \n                .subtitle {\n                    color: #000000;\n                    font-size: 0.9rem;\n                }\n                \n                .sidebar-nav {\n                    padding: 0 1rem;\n                }\n                \n                .nav-item {\n                    display: block;\n                    padding: 0.75rem 1rem;\n                    color: #000000;\n                    text-decoration: none;\n                    border-radius: 0.5rem;\n                    margin-bottom: 0.25rem;\n                    transition: all 0.2s;\n                }\n                \n                .nav-item:hover {\n                    background: #f8f9fa;\n                    color: #ff6b35;\n                    transform: translateX(5px);\n                }\n                \n                .nav-item.active {\n                    background: #ff6b35;\n                    color: white;\n                }\n                \n                .main-content {\n                    flex: 1;\n                    margin-left: 300px;\n                    padding: 2rem;\n                    overflow-y: auto;\n                }\n                \n                .container { max-width: 1200px; margin: 0 auto; }\n                .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 12px; text-align: center; margin-bottom: 30px; }\n                .header h1 { margin: 0; font-size: 2.5em; }\n                .header p { margin: 10px 0 0 0; opacity: 0.9; }\n                .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }\n                .metric-card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-align: center; }\n                .metric-value { font-size: 2.5em; font-weight: bold; margin-bottom: 5px; }\n                .metric-label { color: #0f172a; font-size: 0.9em; font-weight: 700; }\n                .critical { color: #dc3545; }\n                .high { color: #fd7e14; }\n                .medium { color: #ffc107; }\n                .low { color: #28a745; }\n                .files-section { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }\n                .file-card { border: 1px solid #dee2e6; border-radius: 8px; margin-bottom: 20px; overflow: hidden; }\n                .file-header { background: #f8f9fa; padding: 15px; border-bottom: 1px solid #dee2e6; }\n                .file-name { font-weight: bold; color: #495057; }\n                .file-stats { color: #6c757d; font-size: 0.9em; margin-top: 5px; }\n                .issues-list { padding: 15px; }\n                .issue { margin-bottom: 15px; padding: 15px; border-radius: 8px; border-left: 4px solid; }\n                .issue.critical { background: #f8d7da; border-color: #dc3545; }\n                .issue.high { background: #ffeaa7; border-color: #fd7e14; }\n                .issue.medium { background: #fff3cd; border-color: #ffc107; }\n                .issue.low { background: #d1ecf1; border-color: #28a745; }\n                .issue-header { font-weight: bold; margin-bottom: 5px; }\n                .issue-description { margin-bottom: 10px; }\n                .issue-code { background: #f8f9fa; padding: 10px; border-radius: 4px; font-family: monospace; font-size: 0.9em; }\n                .no-issues { text-align: center; color: #28a745; padding: 20px; }\n            </style>\n        </head>\n        <body>\n            <div class=\"sidebar\">\n                <div class=\"sidebar-header\">\n                    <div style=\"display: flex; align-items: center; gap: 8px;\">\n                        <img src=\"/favicon.png?v=1756914159\" alt=\"ApexGuru\" style=\"width: 28px; height: 28px; flex-shrink: 0;\">\n                        <div>\n                            <h1 style=\"font-size: 0.95em; font-weight: 700; color: #2c3e50; margin: 0; letter-spacing: -0.1px; line-height: 1.1;\">ApexGuru</h1>\n                            <span style=\"font-size: 0.55em; color: #7f8c8d; font-weight: 400; white-space: nowrap;\">Audit de <span style=\"color: #3498db;\">Code</span> Apex avec IA</span>\n                        </div>\n                    </div>\n                </div>\n                <nav class=\"sidebar-nav\">\n                    <a href=\"/\" class=\"nav-item\">🏠 Accueil</a>\n                    <a href=\"/upload\" class=\"nav-item\">📤 Upload & Audit</a>\n                    <a href=\"/monitoring\" class=\"nav-item\">📊 Monitoring</a>\n                    <a href=\"/history\" class=\"nav-item active\">📋 Historique</a>\n                    <a href=\"/rag_test\" class=\"nav-item\">🧪 Test RAG</a>\n                    <a href=\"/rag_metrics\" class=\"nav-item\">📈 Métriques RAG</a>\n                    <a href=\"/custom_rules\" class=\"nav-item\">⚙️ Règles Perso</a>\n                    <a href=\"/config\" class=\"nav-item\">🔧 Configuration</a>\n                </nav>\n            </div>\n            \n            <div class=\"main-content\">\n                <div class=\"container\">\n                <div class=\"header\">\n                    <h1>🛡️ Rapport d'Audit ApexGuru</h1>\n                    <p>Généré le 04/09/2025 à 08:55:48</p>\n                </div>\n                \n                <div class=\"summary\">\n                    <div class=\"metric-card\">\n                        <div class=\"metric-value\">10</div>\n                        <div class=\"metric-label\">Fichiers Apex analysés</div>\n                    </div>\n                    <div class=\"metric-card\">\n                        <div class=\"metric-value\">9</div>\n                        <div class=\"metric-label\">Total des problèmes</div>\n                    </div>\n                    <div class=\"metric-card\">\n                        <div class=\"metric-value critical\">0</div>\n                        <div class=\"metric-label\">Problèmes critiques</div>\n                    </div>\n                    <div class=\"metric-card\">\n                        <div class=\"metric-value high\">3</div>\n                        <div class=\"metric-label\">Problèmes élevés</div>\n                    </div>\n                    <div class=\"metric-card\">\n                        <div class=\"metric-value medium\">0</div>\n                        <div class=\"metric-label\">Problèmes moyens</div>\n                    </div>\n                    <div class=\"metric-card\">\n                        <div class=\"metric-value low\">6</div>\n                        <div class=\"metric-label\">Problèmes mineurs</div>\n                    </div>\n                </div>\n                \n                <div class=\"files-section\">\n                    <h2>📁 Détail par fichier</h2>\n        \n                    <div class=\"file-card\">\n                        <div class=\"file-header\">\n                            <div class=\"file-name\">📄 ContactTriggerHandler.cls</div>\n                            <div class=\"file-stats\">\n                                Fichier: classes\\ContactTriggerHandler.cls | \n                                Problèmes: 2\n                            </div>\n                        </div>\n                <div class=\"issues-list\">\n                            <div class=\"issue low\">\n                                <div class=\"issue-header\">\n                                    <span class=\"severity\">LOW</span>\n                                    <span class=\"category\" style=\"background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-left: 10px;\">quality</span>\n                                    - Ligne 2\n                                </div>\n                                <div class=\"issue-description\">Méthode sans documentation JavaDoc</div>\n                                <div class=\"issue-code\">public static void beforeInsert(List<Contact> records){</div>\n                                <div style=\"margin-top: 10px; color: #495057;\"><strong>Suggestion:</strong> Ajouter un commentaire JavaDoc décrivant la méthode</div>\n                            </div>\n                        \n                            <div class=\"issue low\">\n                                <div class=\"issue-header\">\n                                    <span class=\"severity\">LOW</span>\n                                    <span class=\"category\" style=\"background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-left: 10px;\">quality</span>\n                                    - Ligne 10\n                                </div>\n                                <div class=\"issue-description\">Méthode sans documentation JavaDoc</div>\n                                <div class=\"issue-code\">public static void afterUpdate(List<Contact> newList, Map<Id, Contact> oldMap){</div>\n                                <div style=\"margin-top: 10px; color: #495057;\"><strong>Suggestion:</strong> Ajouter un commentaire JavaDoc décrivant la méthode</div>\n                            </div>\n                        </div></div>\n                    <div class=\"file-card\">\n                        <div class=\"file-header\">\n                            <div class=\"file-name\">📄 DangerousDmlInLoop.cls</div>\n                            <div class=\"file-stats\">\n                                Fichier: classes\\DangerousDmlInLoop.cls | \n                                Problèmes: 2\n                            </div>\n                        </div>\n                <div class=\"issues-list\">\n                            <div class=\"issue high\">\n                                <div class=\"issue-header\">\n                                    <span class=\"severity\">HIGH</span>\n                                    <span class=\"category\" style=\"background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-left: 10px;\">quality</span>\n                                    - Ligne 6\n                                </div>\n                                <div class=\"issue-description\">Opération DML dans une boucle (potentiel)</div>\n                                <div class=\"issue-code\">insert n; // DML in loop + no sharing</div>\n                                <div style=\"margin-top: 10px; color: #495057;\"><strong>Suggestion:</strong> Grouper les opérations DML et les exécuter en batch</div>\n                            </div>\n                        \n                            <div class=\"issue low\">\n                                <div class=\"issue-header\">\n                                    <span class=\"severity\">LOW</span>\n                                    <span class=\"category\" style=\"background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-left: 10px;\">quality</span>\n                                    - Ligne 3\n                                </div>\n                                <div class=\"issue-description\">Méthode sans documentation JavaDoc</div>\n                                <div class=\"issue-code\">public static void attachNotes(List<Id> accountIds){</div>\n                                <div style=\"margin-top: 10px; color: #495057;\"><strong>Suggestion:</strong> Ajouter un commentaire JavaDoc décrivant la méthode</div>\n                            </div>\n                        </div></div>\n                    <div class=\"file-card\">\n                        <div class=\"file-header\">\n                            <div class=\"file-name\">📄 InsecureService.cls</div>\n                            <div class=\"file-stats\">\n                                Fichier: classes\\InsecureService.cls | \n                                Problèmes: 2\n                            </div>\n                        </div>\n                <div class=\"issues-list\">\n                            <div class=\"issue high\">\n                                <div class=\"issue-header\">\n                                    <span class=\"severity\">HIGH</span>\n                                    <span class=\"category\" style=\"background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-left: 10px;\">quality</span>\n                                    - Ligne 6\n                                </div>\n                                <div class=\"issue-description\">Opération DML dans une boucle (potentiel)</div>\n                                <div class=\"issue-code\">insert a; // no isCreateable check</div>\n                                <div style=\"margin-top: 10px; color: #495057;\"><strong>Suggestion:</strong> Grouper les opérations DML et les exécuter en batch</div>\n                            </div>\n                        \n                            <div class=\"issue low\">\n                                <div class=\"issue-header\">\n                                    <span class=\"severity\">LOW</span>\n                                    <span class=\"category\" style=\"background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-left: 10px;\">quality</span>\n                                    - Ligne 3\n                                </div>\n                                <div class=\"issue-description\">Méthode sans documentation JavaDoc</div>\n                                <div class=\"issue-code\">public static void createAccounts(List<String> names){</div>\n                                <div style=\"margin-top: 10px; color: #495057;\"><strong>Suggestion:</strong> Ajouter un commentaire JavaDoc décrivant la méthode</div>\n                            </div>\n                        </div></div>\n                    <div class=\"file-card\">\n                        <div class=\"file-header\">\n                            <div class=\"file-name\">📄 PostUpdateJob.cls</div>\n                            <div class=\"file-stats\">\n                                Fichier: classes\\PostUpdateJob.cls | \n                                Problèmes: 1\n                            </div>\n                        </div>\n                <div class=\"issues-list\">\n                            <div class=\"issue low\">\n                                <div class=\"issue-header\">\n                                    <span class=\"severity\">LOW</span>\n                                    <span class=\"category\" style=\"background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-left: 10px;\">quality</span>\n                                    - Ligne 4\n                                </div>\n                                <div class=\"issue-description\">Méthode sans documentation JavaDoc</div>\n                                <div class=\"issue-code\">public void execute(QueueableContext qc){</div>\n                                <div style=\"margin-top: 10px; color: #495057;\"><strong>Suggestion:</strong> Ajouter un commentaire JavaDoc décrivant la méthode</div>\n                            </div>\n                        </div></div>\n                    <div class=\"file-card\">\n                        <div class=\"file-header\">\n                            <div class=\"file-name\">📄 SecureServiceGood.cls</div>\n                            <div class=\"file-stats\">\n                                Fichier: classes\\SecureServiceGood.cls | \n                                Problèmes: 2\n                            </div>\n                        </div>\n                <div class=\"issues-list\">\n                            <div class=\"issue high\">\n                                <div class=\"issue-header\">\n                                    <span class=\"severity\">HIGH</span>\n                                    <span class=\"category\" style=\"background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-left: 10px;\">quality</span>\n                                    - Ligne 14\n                                </div>\n                                <div class=\"issue-description\">Opération DML dans une boucle (potentiel)</div>\n                                <div class=\"issue-code\">upsert filtered;</div>\n                                <div style=\"margin-top: 10px; color: #495057;\"><strong>Suggestion:</strong> Grouper les opérations DML et les exécuter en batch</div>\n                            </div>\n                        \n                            <div class=\"issue low\">\n                                <div class=\"issue-header\">\n                                    <span class=\"severity\">LOW</span>\n                                    <span class=\"category\" style=\"background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-left: 10px;\">quality</span>\n                                    - Ligne 3\n                                </div>\n                                <div class=\"issue-description\">Méthode sans documentation JavaDoc</div>\n                                <div class=\"issue-code\">public static void upsertContacts(List<Contact> consInput){</div>\n                                <div style=\"margin-top: 10px; color: #495057;\"><strong>Suggestion:</strong> Ajouter un commentaire JavaDoc décrivant la méthode</div>\n                            </div>\n                        </div></div>\n                </div>\n                </div>\n            </div>\n        </body>\n        </html>\n        ",
+  "files_analyzed": 10,
+  "total_files": 10,
+  "duration": 0,
+  "zip_filename": "apex_security_test.zip",
+  "audit_date": "2025-09-04T08:55:48.241645",
+  "validation_info": {
+    "is_valid": true,
+    "errors": [],
+    "warnings": [],
+    "file_count": 10,
+    "apex_file_count": 10,
+    "total_size": 4270
+  }
+}

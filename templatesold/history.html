@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historique des Audits - ApexGuru</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1>ApexGuru</h1>
+                    <p>Historique des Audits</p>
+                </div>
+                <div>
+                    <a href="/monitoring" class="btn btn-outline mr-2">
+                        📊 Monitoring
+                    </a>
+                    <a href="/" class="btn btn-outline">
+                        🏠 Accueil
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Statistiques globales -->
+            <div class="results-grid mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📊 Statistiques</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-label">Total Audits</div>
+                                <div class="stat-value">{{ stats.total_audits }}</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Terminés</div>
+                                <div class="stat-value text-success">{{ stats.completed_audits }}</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">En Erreur</div>
+                                <div class="stat-value text-error">{{ stats.failed_audits }}</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Dernier Audit</div>
+                                <div class="stat-value">{{ stats.last_audit_date or 'Aucun' }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🔍 Filtres</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="filter-form">
+                            <div class="form-group">
+                                <label>Statut</label>
+                                <select id="status-filter" class="form-control">
+                                    <option value="">Tous</option>
+                                    <option value="completed">Terminés</option>
+                                    <option value="running">En cours</option>
+                                    <option value="error">En erreur</option>
+                                    <option value="paused">En pause</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Projet</label>
+                                <input type="text" id="project-filter" class="form-control" placeholder="Nom du projet">
+                            </div>
+                            <button onclick="applyFilters()" class="btn btn-primary">
+                                Filtrer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- APIs Système et RAG -->
+            <div class="results-grid mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🧠 Système RAG</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="api-controls">
+                            <button onclick="checkRagStatus()" class="btn btn-primary">
+                                🔍 Statut RAG
+                            </button>
+                            <button onclick="openRagTest()" class="btn btn-outline">
+                                🧪 Test RAG
+                            </button>
+                        </div>
+                        <div id="rag-status-result" class="api-result"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">⚙️ APIs Système</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="api-grid">
+                            <button onclick="getSystemStatus()" class="btn btn-outline">
+                                📊 System Status
+                            </button>
+                            <button onclick="getCurrentAudits()" class="btn btn-outline">
+                                🔄 Audits Actuels
+                            </button>
+                        </div>
+                        <div id="system-api-result" class="api-result"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recherche Base de Connaissances -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="card-title">🔎 Recherche Base de Connaissances Apex</h3>
+                </div>
+                <div class="card-body">
+                    <div class="search-controls">
+                        <input type="text" id="knowledge-search" class="form-control" placeholder="Rechercher des patterns Apex... (ex: injection soql, sharing violations)">
+                        <select id="search-category" class="form-control">
+                            <option value="">Toutes catégories</option>
+                            <option value="security">Sécurité</option>
+                            <option value="performance">Performance</option>
+                            <option value="testing">Tests</option>
+                        </select>
+                        <button onclick="searchKnowledge()" class="btn btn-primary">
+                            🔍 Rechercher
+                        </button>
+                    </div>
+                    <div id="knowledge-search-result" class="api-result"></div>
+                </div>
+            </div>
+
+            <!-- Liste des audits -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">📋 Historique des Audits</h3>
+                    <div class="card-actions">
+                        <button onclick="exportHistory()" class="btn btn-outline">
+                            📄 Exporter
+                        </button>
+                        <button onclick="refreshHistory()" class="btn btn-outline">
+                            🔄 Actualiser
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table" id="history-table">
+                            <thead>
+                                <tr>
+                                    <th>ID Session</th>
+                                    <th>Projet</th>
+                                    <th>Statut</th>
+                                    <th>Progrès</th>
+                                    <th>Créé le</th>
+                                    <th>Terminé le</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-tbody">
+                                {% for audit in audits %}
+                                <tr data-session-id="{{ audit.id }}">
+                                    <td>
+                                        <code class="session-id">{{ audit.id[:16] }}...</code>
+                                    </td>
+                                    <td>{{ audit.project_name }}</td>
+                                    <td>
+                                        <span class="status-badge {{ audit.status }}">
+                                            {{ audit.status|title }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="progress-mini">
+                                            <div class="progress-mini-fill" style="width: {{ audit.progress or 0 }}%"></div>
+                                        </div>
+                                        <span class="progress-text">{{ audit.progress or 0 }}%</span>
+                                    </td>
+                                    <td>{{ audit.created_at }}</td>
+                                    <td>{{ audit.completed_at or '-' }}</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            {% if audit.status == 'completed' %}
+                                                <button onclick="viewResults('{{ audit.id }}')" class="btn btn-sm btn-primary">
+                                                    👁️ Voir
+                                                </button>
+                                                <button onclick="exportAudit('{{ audit.id }}')" class="btn btn-sm btn-outline">
+                                                    📥 Export
+                                                </button>
+                                            {% elif audit.status in ['running', 'paused'] %}
+                                                {% if audit.status == 'paused' %}
+                                                    <button onclick="resumeAudit('{{ audit.id }}')" class="btn btn-sm btn-success">
+                                                        ▶️ Reprendre
+                                                    </button>
+                                                {% else %}
+                                                    <button onclick="pauseAudit('{{ audit.id }}')" class="btn btn-sm btn-warning">
+                                                        ⏸️ Pause
+                                                    </button>
+                                                {% endif %}
+                                            {% elif audit.status == 'error' %}
+                                                <button onclick="viewError('{{ audit.id }}')" class="btn btn-sm btn-error">
+                                                    ❌ Erreur
+                                                </button>
+                                                <button onclick="retryAudit('{{ audit.id }}')" class="btn btn-sm btn-outline">
+                                                    🔄 Relancer
+                                                </button>
+                                            {% endif %}
+                                            <button onclick="deleteAudit('{{ audit.id }}')" class="btn btn-sm btn-outline btn-danger">
+                                                🗑️
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/script.js"></script>
+    <script>
+        // Gestion de l'historique
+        const HistoryManager = {
+            
+            async viewResults(sessionId) {
+                window.location.href = `/results/${sessionId}`;
+            },
+            
+            async exportAudit(sessionId) {
+                try {
+                    const response = await fetch(`/api/export/${sessionId}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ format: 'pdf' })
+                    });
+                    
+                    if (response.ok) {
+                        const blob = await response.blob();
+                        const url = window.URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `audit_${sessionId}.pdf`;
+                        a.click();
+                        window.URL.revokeObjectURL(url);
+                    } else {
+                        throw new Error('Erreur lors de l\'export');
+                    }
+                } catch (error) {
+                    alert('Erreur lors de l\'export: ' + error.message);
+                }
+            },
+            
+            async resumeAudit(sessionId) {
+                try {
+                    const response = await fetch(`/api/audit/${sessionId}/resume`, {
+                        method: 'POST'
+                    });
+                    
+                    if (response.ok) {
+                        window.location.href = `/results/${sessionId}`;
+                    } else {
+                        throw new Error('Impossible de reprendre l\'audit');
+                    }
+                } catch (error) {
+                    alert('Erreur: ' + error.message);
+                }
+            },
+            
+            async pauseAudit(sessionId) {
+                try {
+                    const response = await fetch(`/api/audit/${sessionId}/pause`, {
+                        method: 'POST'
+                    });
+                    
+                    if (response.ok) {
+                        this.refreshHistory();
+                    } else {
+                        throw new Error('Impossible de mettre en pause');
+                    }
+                } catch (error) {
+                    alert('Erreur: ' + error.message);
+                }
+            },
+            
+            async viewError(sessionId) {
+                try {
+                    const response = await fetch(`/api/audit/${sessionId}/error`);
+                    const data = await response.json();
+                    
+                    alert(`Erreur:\n${data.error}`);
+                } catch (error) {
+                    alert('Impossible de récupérer l\'erreur');
+                }
+            },
+            
+            async retryAudit(sessionId) {
+                if (confirm('Relancer cet audit?')) {
+                    try {
+                        const response = await fetch(`/api/audit/${sessionId}/retry`, {
+                            method: 'POST'
+                        });
+                        
+                        if (response.ok) {
+                            window.location.href = `/results/${sessionId}`;
+                        } else {
+                            throw new Error('Impossible de relancer');
+                        }
+                    } catch (error) {
+                        alert('Erreur: ' + error.message);
+                    }
+                }
+            },
+            
+            async deleteAudit(sessionId) {
+                if (confirm('Supprimer cet audit? Cette action est irréversible.')) {
+                    try {
+                        const response = await fetch(`/api/audit/${sessionId}`, {
+                            method: 'DELETE'
+                        });
+                        
+                        if (response.ok) {
+                            this.refreshHistory();
+                        } else {
+                            throw new Error('Impossible de supprimer');
+                        }
+                    } catch (error) {
+                        alert('Erreur: ' + error.message);
+                    }
+                }
+            },
+            
+            async refreshHistory() {
+                window.location.reload();
+            },
+            
+            async exportHistory() {
+                try {
+                    const response = await fetch('/api/history/export', {
+                        method: 'POST'
+                    });
+                    
+                    if (response.ok) {
+                        const blob = await response.blob();
+                        const url = window.URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = 'audit_history.xlsx';
+                        a.click();
+                        window.URL.revokeObjectURL(url);
+                    }
+                } catch (error) {
+                    alert('Erreur lors de l\'export: ' + error.message);
+                }
+            }
+        };
+
+        // Fonctions globales pour les boutons
+        function viewResults(sessionId) { HistoryManager.viewResults(sessionId); }
+        function exportAudit(sessionId) { HistoryManager.exportAudit(sessionId); }
+        function resumeAudit(sessionId) { HistoryManager.resumeAudit(sessionId); }
+        function pauseAudit(sessionId) { HistoryManager.pauseAudit(sessionId); }
+        function viewError(sessionId) { HistoryManager.viewError(sessionId); }
+        function retryAudit(sessionId) { HistoryManager.retryAudit(sessionId); }
+        function deleteAudit(sessionId) { HistoryManager.deleteAudit(sessionId); }
+        function refreshHistory() { HistoryManager.refreshHistory(); }
+        function exportHistory() { HistoryManager.exportHistory(); }
+        
+        function applyFilters() {
+            const statusFilter = document.getElementById('status-filter').value;
+            const projectFilter = document.getElementById('project-filter').value.toLowerCase();
+            const rows = document.querySelectorAll('#history-tbody tr');
+            
+            rows.forEach(row => {
+                const status = row.querySelector('.status-badge').textContent.toLowerCase();
+                const project = row.cells[1].textContent.toLowerCase();
+                
+                const statusMatch = !statusFilter || status.includes(statusFilter);
+                const projectMatch = !projectFilter || project.includes(projectFilter);
+                
+                row.style.display = statusMatch && projectMatch ? '' : 'none';
+            });
+        }
+
+        // Fonctions APIs RAG et Système
+        async function checkRagStatus() {
+            try {
+                const response = await fetch('/api/rag/status');
+                const data = await response.json();
+                displayResult('rag-status-result', data);
+            } catch (error) {
+                displayError('rag-status-result', error.message);
+            }
+        }
+
+        async function searchKnowledge() {
+            const query = document.getElementById('knowledge-search').value;
+            const category = document.getElementById('search-category').value;
+            
+            if (!query) {
+                alert('Veuillez entrer une recherche');
+                return;
+            }
+            
+            try {
+                let url = `/api/rag/search?q=${encodeURIComponent(query)}`;
+                if (category) url += `&category=${category}`;
+                
+                const response = await fetch(url);
+                const data = await response.json();
+                displayResult('knowledge-search-result', data);
+            } catch (error) {
+                displayError('knowledge-search-result', error.message);
+            }
+        }
+
+        async function getSystemStatus() {
+            try {
+                const response = await fetch('/api/system_status');
+                const data = await response.json();
+                displayResult('system-api-result', data);
+            } catch (error) {
+                displayError('system-api-result', error.message);
+            }
+        }
+
+        async function getCurrentAudits() {
+            try {
+                const response = await fetch('/api/audit_history');
+                const data = await response.json();
+                displayResult('system-api-result', data);
+            } catch (error) {
+                displayError('system-api-result', error.message);
+            }
+        }
+
+        function openRagTest() {
+            window.open('/rag_test', '_blank');
+        }
+
+        function displayResult(elementId, data) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<pre class="api-response">${JSON.stringify(data, null, 2)}</pre>`;
+            element.style.display = 'block';
+        }
+
+        function displayError(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="alert error">❌ Erreur: ${message}</div>`;
+            element.style.display = 'block';
+        }
+    </script>
+
+    <style>
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .filter-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 1rem;
+            align-items: end;
+        }
+        
+        .session-id {
+            font-family: monospace;
+            background: var(--bg-secondary);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .status-badge.completed {
+            background: rgba(72, 187, 120, 0.1);
+            color: var(--success-color);
+        }
+        
+        .status-badge.running {
+            background: rgba(66, 153, 225, 0.1);
+            color: var(--info-color);
+        }
+        
+        .status-badge.error {
+            background: rgba(245, 101, 101, 0.1);
+            color: var(--error-color);
+        }
+        
+        .status-badge.paused {
+            background: rgba(237, 137, 54, 0.1);
+            color: var(--warning-color);
+        }
+        
+        .progress-mini {
+            width: 60px;
+            height: 6px;
+            background: var(--bg-secondary);
+            border-radius: 3px;
+            overflow: hidden;
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+        
+        .progress-mini-fill {
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+        
+        .progress-text {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 0.25rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn-sm {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+            line-height: 1.2;
+        }
+        
+        .btn-danger {
+            color: var(--error-color);
+            border-color: var(--error-color);
+        }
+        
+        .btn-danger:hover {
+            background: var(--error-color);
+            color: white;
+        }
+        
+        .text-success {
+            color: var(--success-color);
+        }
+        
+        .text-error {
+            color: var(--error-color);
+        }
+        
+        .mr-2 {
+            margin-right: 0.5rem;
+        }
+
+        .api-controls {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .search-controls {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        .search-controls input {
+            flex: 2;
+        }
+
+        .search-controls select {
+            flex: 1;
+        }
+
+        .api-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .api-result {
+            display: none;
+            margin-top: 1rem;
+        }
+
+        .api-response {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color);
+            font-size: 0.875rem;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+    </style>
+</body>
+</html>
